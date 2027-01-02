@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 4227 entries. [All kinds](README.md).
+Kind `phrases`: 4300 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -168,6 +168,7 @@ Kind `phrases`: 4227 entries. [All kinds](README.md).
 | `packs/text/why-v45.json` | v45 | 8 | Version 44 (playtest issue \#84): every step the game offers says why. {cmd} is the step, {dir} its way, {place} where it leads. |
 | `packs/text/wilds-v39.json` | v39 | 2 | Version 39 (round 14): more creatures that fight live in the wild, and when one turns on you unprovoked, a plain line says the fight has started ({it} is the creature); and badly hurt where something that fights lives close by, the way to a town near enough is offered for mending ({place} the town, {where} the direction, {cmd} the command). |
 | `packs/text/woke-v46.json` | v46 | 1 | Version 46: woken after a death somewhere other than the place the death's own words name. death.elsewhere: true wherever you wake; the room's words that follow say where. |
+| `packs/text/words-v51.json` | v51 | 73 | The content round, step 8: more ways to say the lines a long game says most often. |
 | `packs/text/year-v51.json` | v51 | 49 | Toward a 10 over 5,000 turns (second plan), item 6: the year's own scenes (harvest, winter fuel, sowing, the summer fair) and two for any time. |
 
 ## Fields
@@ -682,8 +683,11 @@ Kind `phrases`: 4227 entries. [All kinds](README.md).
 | [arc.end.won.v9.shop](phrases.md#arc-end-won-v9-shop) |  | v51 |
 | [arc.end.won.v9.well](phrases.md#arc-end-won-v9-well) |  | v51 |
 | [arc.odds.even](phrases.md#arc-odds-even) |  | v51 |
+| [arc.odds.even.more](phrases.md#arc-odds-even-more) |  | v51 |
 | [arc.odds.good](phrases.md#arc-odds-good) |  | v51 |
+| [arc.odds.good.more](phrases.md#arc-odds-good-more) |  | v51 |
 | [arc.odds.poor](phrases.md#arc-odds-poor) |  | v51 |
+| [arc.odds.poor.more](phrases.md#arc-odds-poor-more) |  | v51 |
 | [arc.thing.boat](phrases.md#arc-thing-boat) |  | v51 |
 | [arc.thing.bounds](phrases.md#arc-thing-bounds) |  | v51 |
 | [arc.thing.debt](phrases.md#arc-thing-debt) |  | v51 |
@@ -1217,61 +1221,117 @@ Kind `phrases`: 4227 entries. [All kinds](README.md).
 | [cast.wager.done.void](phrases.md#cast-wager-done-void) |  | v51 |
 | [cast.wager.done.void.fail](phrases.md#cast-wager-done-void-fail) |  | v51 |
 | [cast.want.boat.0](phrases.md#cast-want-boat-0) |  | v51 |
+| [cast.want.boat.0.more](phrases.md#cast-want-boat-0-more) |  | v51 |
 | [cast.want.boat.1](phrases.md#cast-want-boat-1) |  | v51 |
+| [cast.want.boat.1.more](phrases.md#cast-want-boat-1-more) |  | v51 |
 | [cast.want.boat.2](phrases.md#cast-want-boat-2) |  | v51 |
+| [cast.want.boat.2.more](phrases.md#cast-want-boat-2-more) |  | v51 |
 | [cast.want.boat.3](phrases.md#cast-want-boat-3) |  | v51 |
+| [cast.want.boat.3.more](phrases.md#cast-want-boat-3-more) |  | v51 |
 | [cast.want.bounds.0](phrases.md#cast-want-bounds-0) |  | v51 |
+| [cast.want.bounds.0.more](phrases.md#cast-want-bounds-0-more) |  | v51 |
 | [cast.want.bounds.1](phrases.md#cast-want-bounds-1) |  | v51 |
+| [cast.want.bounds.1.more](phrases.md#cast-want-bounds-1-more) |  | v51 |
 | [cast.want.bounds.2](phrases.md#cast-want-bounds-2) |  | v51 |
+| [cast.want.bounds.2.more](phrases.md#cast-want-bounds-2-more) |  | v51 |
 | [cast.want.bounds.3](phrases.md#cast-want-bounds-3) |  | v51 |
+| [cast.want.bounds.3.more](phrases.md#cast-want-bounds-3-more) |  | v51 |
 | [cast.want.debt.0](phrases.md#cast-want-debt-0) |  | v51 |
+| [cast.want.debt.0.more](phrases.md#cast-want-debt-0-more) |  | v51 |
 | [cast.want.debt.1](phrases.md#cast-want-debt-1) |  | v51 |
+| [cast.want.debt.1.more](phrases.md#cast-want-debt-1-more) |  | v51 |
 | [cast.want.debt.2](phrases.md#cast-want-debt-2) |  | v51 |
+| [cast.want.debt.2.more](phrases.md#cast-want-debt-2-more) |  | v51 |
 | [cast.want.debt.3](phrases.md#cast-want-debt-3) |  | v51 |
+| [cast.want.debt.3.more](phrases.md#cast-want-debt-3-more) |  | v51 |
 | [cast.want.feast.0](phrases.md#cast-want-feast-0) |  | v51 |
+| [cast.want.feast.0.more](phrases.md#cast-want-feast-0-more) |  | v51 |
 | [cast.want.feast.1](phrases.md#cast-want-feast-1) |  | v51 |
+| [cast.want.feast.1.more](phrases.md#cast-want-feast-1-more) |  | v51 |
 | [cast.want.feast.2](phrases.md#cast-want-feast-2) |  | v51 |
+| [cast.want.feast.2.more](phrases.md#cast-want-feast-2-more) |  | v51 |
 | [cast.want.feast.3](phrases.md#cast-want-feast-3) |  | v51 |
+| [cast.want.feast.3.more](phrases.md#cast-want-feast-3-more) |  | v51 |
 | [cast.want.forge.0](phrases.md#cast-want-forge-0) |  | v51 |
+| [cast.want.forge.0.more](phrases.md#cast-want-forge-0-more) |  | v51 |
 | [cast.want.forge.1](phrases.md#cast-want-forge-1) |  | v51 |
+| [cast.want.forge.1.more](phrases.md#cast-want-forge-1-more) |  | v51 |
 | [cast.want.forge.2](phrases.md#cast-want-forge-2) |  | v51 |
+| [cast.want.forge.2.more](phrases.md#cast-want-forge-2-more) |  | v51 |
 | [cast.want.forge.3](phrases.md#cast-want-forge-3) |  | v51 |
+| [cast.want.forge.3.more](phrases.md#cast-want-forge-3-more) |  | v51 |
 | [cast.want.healer.0](phrases.md#cast-want-healer-0) |  | v51 |
+| [cast.want.healer.0.more](phrases.md#cast-want-healer-0-more) |  | v51 |
 | [cast.want.healer.1](phrases.md#cast-want-healer-1) |  | v51 |
+| [cast.want.healer.1.more](phrases.md#cast-want-healer-1-more) |  | v51 |
 | [cast.want.healer.2](phrases.md#cast-want-healer-2) |  | v51 |
+| [cast.want.healer.2.more](phrases.md#cast-want-healer-2-more) |  | v51 |
 | [cast.want.healer.3](phrases.md#cast-want-healer-3) |  | v51 |
+| [cast.want.healer.3.more](phrases.md#cast-want-healer-3-more) |  | v51 |
 | [cast.want.herd.0](phrases.md#cast-want-herd-0) |  | v51 |
+| [cast.want.herd.0.more](phrases.md#cast-want-herd-0-more) |  | v51 |
 | [cast.want.herd.1](phrases.md#cast-want-herd-1) |  | v51 |
+| [cast.want.herd.1.more](phrases.md#cast-want-herd-1-more) |  | v51 |
 | [cast.want.herd.2](phrases.md#cast-want-herd-2) |  | v51 |
+| [cast.want.herd.2.more](phrases.md#cast-want-herd-2-more) |  | v51 |
 | [cast.want.herd.3](phrases.md#cast-want-herd-3) |  | v51 |
+| [cast.want.herd.3.more](phrases.md#cast-want-herd-3-more) |  | v51 |
 | [cast.want.match.0](phrases.md#cast-want-match-0) |  | v51 |
+| [cast.want.match.0.more](phrases.md#cast-want-match-0-more) |  | v51 |
 | [cast.want.match.1](phrases.md#cast-want-match-1) |  | v51 |
+| [cast.want.match.1.more](phrases.md#cast-want-match-1-more) |  | v51 |
 | [cast.want.match.2](phrases.md#cast-want-match-2) |  | v51 |
+| [cast.want.match.2.more](phrases.md#cast-want-match-2-more) |  | v51 |
 | [cast.want.match.3](phrases.md#cast-want-match-3) |  | v51 |
+| [cast.want.match.3.more](phrases.md#cast-want-match-3-more) |  | v51 |
 | [cast.want.mill.0](phrases.md#cast-want-mill-0) |  | v51 |
+| [cast.want.mill.0.more](phrases.md#cast-want-mill-0-more) |  | v51 |
 | [cast.want.mill.1](phrases.md#cast-want-mill-1) |  | v51 |
+| [cast.want.mill.1.more](phrases.md#cast-want-mill-1-more) |  | v51 |
 | [cast.want.mill.2](phrases.md#cast-want-mill-2) |  | v51 |
+| [cast.want.mill.2.more](phrases.md#cast-want-mill-2-more) |  | v51 |
 | [cast.want.mill.3](phrases.md#cast-want-mill-3) |  | v51 |
+| [cast.want.mill.3.more](phrases.md#cast-want-mill-3-more) |  | v51 |
 | [cast.want.orchard.0](phrases.md#cast-want-orchard-0) |  | v51 |
+| [cast.want.orchard.0.more](phrases.md#cast-want-orchard-0-more) |  | v51 |
 | [cast.want.orchard.1](phrases.md#cast-want-orchard-1) |  | v51 |
+| [cast.want.orchard.1.more](phrases.md#cast-want-orchard-1-more) |  | v51 |
 | [cast.want.orchard.2](phrases.md#cast-want-orchard-2) |  | v51 |
+| [cast.want.orchard.2.more](phrases.md#cast-want-orchard-2-more) |  | v51 |
 | [cast.want.orchard.3](phrases.md#cast-want-orchard-3) |  | v51 |
+| [cast.want.orchard.3.more](phrases.md#cast-want-orchard-3-more) |  | v51 |
 | [cast.want.roof.0](phrases.md#cast-want-roof-0) |  | v51 |
+| [cast.want.roof.0.more](phrases.md#cast-want-roof-0-more) |  | v51 |
 | [cast.want.roof.1](phrases.md#cast-want-roof-1) |  | v51 |
+| [cast.want.roof.1.more](phrases.md#cast-want-roof-1-more) |  | v51 |
 | [cast.want.roof.2](phrases.md#cast-want-roof-2) |  | v51 |
+| [cast.want.roof.2.more](phrases.md#cast-want-roof-2-more) |  | v51 |
 | [cast.want.roof.3](phrases.md#cast-want-roof-3) |  | v51 |
+| [cast.want.roof.3.more](phrases.md#cast-want-roof-3-more) |  | v51 |
 | [cast.want.school.0](phrases.md#cast-want-school-0) |  | v51 |
+| [cast.want.school.0.more](phrases.md#cast-want-school-0-more) |  | v51 |
 | [cast.want.school.1](phrases.md#cast-want-school-1) |  | v51 |
+| [cast.want.school.1.more](phrases.md#cast-want-school-1-more) |  | v51 |
 | [cast.want.school.2](phrases.md#cast-want-school-2) |  | v51 |
+| [cast.want.school.2.more](phrases.md#cast-want-school-2-more) |  | v51 |
 | [cast.want.school.3](phrases.md#cast-want-school-3) |  | v51 |
+| [cast.want.school.3.more](phrases.md#cast-want-school-3-more) |  | v51 |
 | [cast.want.shop.0](phrases.md#cast-want-shop-0) |  | v51 |
+| [cast.want.shop.0.more](phrases.md#cast-want-shop-0-more) |  | v51 |
 | [cast.want.shop.1](phrases.md#cast-want-shop-1) |  | v51 |
+| [cast.want.shop.1.more](phrases.md#cast-want-shop-1-more) |  | v51 |
 | [cast.want.shop.2](phrases.md#cast-want-shop-2) |  | v51 |
+| [cast.want.shop.2.more](phrases.md#cast-want-shop-2-more) |  | v51 |
 | [cast.want.shop.3](phrases.md#cast-want-shop-3) |  | v51 |
+| [cast.want.shop.3.more](phrases.md#cast-want-shop-3-more) |  | v51 |
 | [cast.want.well.0](phrases.md#cast-want-well-0) |  | v51 |
+| [cast.want.well.0.more](phrases.md#cast-want-well-0-more) |  | v51 |
 | [cast.want.well.1](phrases.md#cast-want-well-1) |  | v51 |
+| [cast.want.well.1.more](phrases.md#cast-want-well-1-more) |  | v51 |
 | [cast.want.well.2](phrases.md#cast-want-well-2) |  | v51 |
+| [cast.want.well.2.more](phrases.md#cast-want-well-2-more) |  | v51 |
 | [cast.want.well.3](phrases.md#cast-want-well-3) |  | v51 |
+| [cast.want.well.3.more](phrases.md#cast-want-well-3-more) |  | v51 |
 | [chapter.aim.artistry](phrases.md#chapter-aim-artistry) |  | v51 |
 | [chapter.aim.lineage](phrases.md#chapter-aim-lineage) |  | v51 |
 | [chapter.aim.power](phrases.md#chapter-aim-power) |  | v51 |
@@ -2083,6 +2143,7 @@ Kind `phrases`: 4227 entries. [All kinds](README.md).
 | [deck.rival.wealth.after.talk](phrases.md#deck-rival-wealth-after-talk) |  | v51 |
 | [deck.rivaljob.after.confront](phrases.md#deck-rivaljob-after-confront) |  | v51 |
 | [deck.rivaljob.after.help](phrases.md#deck-rivaljob-after-help) |  | v51 |
+| [deck.rivaljob.after.help.more](phrases.md#deck-rivaljob-after-help-more) |  | v51 |
 | [deck.rivaljob.after.leave](phrases.md#deck-rivaljob-after-leave) |  | v51 |
 | [deck.setback.after.answer](phrases.md#deck-setback-after-answer) |  | v51 |
 | [deck.setback.after.outdo](phrases.md#deck-setback-after-outdo) |  | v51 |
@@ -3196,6 +3257,7 @@ Kind `phrases`: 4227 entries. [All kinds](README.md).
 | [deck.visit.gift.after.refuse](phrases.md#deck-visit-gift-after-refuse) |  | v51 |
 | [deck.visit.gift.after.share](phrases.md#deck-visit-gift-after-share) |  | v51 |
 | [deck.visit.lead](phrases.md#deck-visit-lead) |  | v51 |
+| [deck.visit.lead.more](phrases.md#deck-visit-lead-more) |  | v51 |
 | [deck.visit.lend.a](phrases.md#deck-visit-lend-a) |  | v51 |
 | [deck.visit.lend.a.advise](phrases.md#deck-visit-lend-a-advise) |  | v51 |
 | [deck.visit.lend.a.ask](phrases.md#deck-visit-lend-a-ask) |  | v51 |
@@ -3488,13 +3550,21 @@ Kind `phrases`: 4227 entries. [All kinds](README.md).
 | [holding.built.3](phrases.md#holding-built-3) |  | v51 |
 | [holding.family](phrases.md#holding-family) |  | v51 |
 | [holding.family.kids](phrases.md#holding-family-kids) |  | v51 |
+| [holding.family.kids.more](phrases.md#holding-family-kids-more) |  | v51 |
+| [holding.family.more](phrases.md#holding-family-more) |  | v51 |
 | [holding.full](phrases.md#holding-full) |  | v51 |
 | [holding.here.1](phrases.md#holding-here-1) |  | v51 |
 | [holding.here.1.hand](phrases.md#holding-here-1-hand) |  | v51 |
+| [holding.here.1.hand.more](phrases.md#holding-here-1-hand-more) |  | v51 |
+| [holding.here.1.more](phrases.md#holding-here-1-more) |  | v51 |
 | [holding.here.2](phrases.md#holding-here-2) |  | v51 |
 | [holding.here.2.hand](phrases.md#holding-here-2-hand) |  | v51 |
+| [holding.here.2.hand.more](phrases.md#holding-here-2-hand-more) |  | v51 |
+| [holding.here.2.more](phrases.md#holding-here-2-more) |  | v51 |
 | [holding.here.3](phrases.md#holding-here-3) |  | v51 |
 | [holding.here.3.hand](phrases.md#holding-here-3-hand) |  | v51 |
+| [holding.here.3.hand.more](phrases.md#holding-here-3-hand-more) |  | v51 |
+| [holding.here.3.more](phrases.md#holding-here-3-more) |  | v51 |
 | [holding.hired](phrases.md#holding-hired) |  | v51 |
 | [holding.income](phrases.md#holding-income) |  | v51 |
 | [holding.journal.1](phrases.md#holding-journal-1) |  | v51 |
@@ -4317,15 +4387,19 @@ Kind `phrases`: 4227 entries. [All kinds](README.md).
 | [visit.collect.wait](phrases.md#visit-collect-wait) |  | v51 |
 | [visit.coming](phrases.md#visit-coming) |  | v51 |
 | [visit.coming.far](phrases.md#visit-coming-far) |  | v51 |
+| [visit.coming.more](phrases.md#visit-coming-more) |  | v51 |
 | [visit.here](phrases.md#visit-here) |  | v51 |
 | [visit.setout](phrases.md#visit-setout) |  | v51 |
+| [visit.setout.more](phrases.md#visit-setout-more) |  | v51 |
 | [visit.setout.near](phrases.md#visit-setout-near) |  | v51 |
+| [visit.setout.near.more](phrases.md#visit-setout-near-more) |  | v51 |
 | [visit.time.half](phrases.md#visit-time-half) |  | v51 |
 | [visit.time.hour](phrases.md#visit-time-hour) |  | v51 |
 | [visit.time.moment](phrases.md#visit-time-moment) |  | v51 |
 | [visit.time.more](phrases.md#visit-time-more) |  | v51 |
 | [visit.time.short](phrases.md#visit-time-short) |  | v51 |
 | [visit.wait](phrases.md#visit-wait) |  | v51 |
+| [visit.wait.more](phrases.md#visit-wait-more) |  | v51 |
 | [walk.ahead](phrases.md#walk-ahead) |  | v28 |
 | [walk.back](phrases.md#walk-back) |  | v49 |
 | [walk.blocked](phrases.md#walk-blocked) |  | v47, retired at v47 |
@@ -8424,6 +8498,14 @@ Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 
 - **options**: as though it could go either way
 
+<a id="arc-odds-even-more"></a>
+
+### arc.odds.even.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: as though it might go well or badly, as though it hangs in the balance, as though nobody can say yet how it will turn out, as though it could still turn out either way, as though it stands at even odds
+
 <a id="arc-odds-good"></a>
 
 ### arc.odds.good
@@ -8432,6 +8514,14 @@ Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 
 - **options**: likely to hold
 
+<a id="arc-odds-good-more"></a>
+
+### arc.odds.good.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: likely to come good, as though it will hold, as though it should work out, set to come good, as though it will last
+
 <a id="arc-odds-poor"></a>
 
 ### arc.odds.poor
@@ -8439,6 +8529,14 @@ Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 
 - **options**: as though it could easily come to nothing
+
+<a id="arc-odds-poor-more"></a>
+
+### arc.odds.poor.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: as though it might well fail, as though it could come to nothing at all, unlikely to come to much, as though the odds are against it, as though it may not last
 
 <a id="arc-thing-boat"></a>
 
@@ -12704,6 +12802,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} is building a boat in the yard, and says it will be ready by spring.
 
+<a id="cast-want-boat-0-more"></a>
+
+### cast.want.boat.0.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has started on a boat in the yard, and hopes to have it done by spring., In the yard, {who} is building a boat, to be ready come spring., {who} says the boat in the yard will be finished by spring.
+
 <a id="cast-want-boat-1"></a>
 
 ### cast.want.boat.1
@@ -12711,6 +12817,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has the boat's ribs up.
+
+<a id="cast-want-boat-1-more"></a>
+
+### cast.want.boat.1.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has the ribs of the boat standing., The boat's ribs are up in {who}'s yard., {who} has got the ribs up on the boat.
 
 <a id="cast-want-boat-2"></a>
 
@@ -12720,6 +12834,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has the boat planked, and is caulking it.
 
+<a id="cast-want-boat-2-more"></a>
+
+### cast.want.boat.2.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has finished planking the boat, and is caulking the seams., The boat is planked now, and {who} is working the caulk into it., {who} is caulking the boat, now that the planks are on.
+
 <a id="cast-want-boat-3"></a>
 
 ### cast.want.boat.3
@@ -12727,6 +12849,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has launched the boat, and the whole street came to watch.
+
+<a id="cast-want-boat-3-more"></a>
+
+### cast.want.boat.3.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has the boat in the water, and the whole street turned out to see., The whole street came to watch {who} launch the boat., {who}'s boat is afloat, and everyone on the street was there to see it go in.
 
 <a id="cast-want-bounds-0"></a>
 
@@ -12736,6 +12866,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} has a quarrel with a neighbour over where a field ends, and wants it settled fairly.
 
+<a id="cast-want-bounds-0-more"></a>
+
+### cast.want.bounds.0.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} is at odds with a neighbour over where a field ends, and wants it settled fairly., {who} disagrees with a neighbour over a field's edge, and wants a fair answer., A quarrel over where a field ends has {who} at odds with a neighbour, and they want it settled fairly.
+
 <a id="cast-want-bounds-1"></a>
 
 ### cast.want.bounds.1
@@ -12743,6 +12881,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} has the old stones found that once marked the bounds.
+
+<a id="cast-want-bounds-1-more"></a>
+
+### cast.want.bounds.1.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has found the old stones that once marked the bounds., The old boundary stones have turned up, and {who} has found them all., {who} has dug up the old stones that used to mark the bounds.
 
 <a id="cast-want-bounds-2"></a>
 
@@ -12752,6 +12898,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} has both families agreed to walk the bounds together.
 
+<a id="cast-want-bounds-2-more"></a>
+
+### cast.want.bounds.2.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has got both families to agree to walk the bounds together., Both families have agreed with {who} to walk the bounds side by side., {who} has talked both families into walking the bounds together.
+
 <a id="cast-want-bounds-3"></a>
 
 ### cast.want.bounds.3
@@ -12759,6 +12913,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who}'s bounds are marked with new stones, and the quarrel is over.
+
+<a id="cast-want-bounds-3-more"></a>
+
+### cast.want.bounds.3.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: New stones mark {who}'s bounds now, and the quarrel is done., {who} has new stones along the bounds, and the quarrel is settled., The quarrel is over, and {who}'s bounds are set with new stones.
 
 <a id="cast-want-debt-0"></a>
 
@@ -12768,6 +12930,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} owes more than they can pay, and worries about it.
 
+<a id="cast-want-debt-0-more"></a>
+
+### cast.want.debt.0.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} owes more than they can pay, and it weighs on them., {who} is in debt past what they can pay, and frets about it., {who} has a debt they can't pay, and it keeps them up at night.
+
 <a id="cast-want-debt-1"></a>
 
 ### cast.want.debt.1
@@ -12775,6 +12945,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has paid off a part of what they owe.
+
+<a id="cast-want-debt-1-more"></a>
+
+### cast.want.debt.1.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has paid back some of what they owe., {who} has made a start on paying the debt., Part of {who}'s debt is paid now.
 
 <a id="cast-want-debt-2"></a>
 
@@ -12784,6 +12962,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has most of the debt paid now.
 
+<a id="cast-want-debt-2-more"></a>
+
+### cast.want.debt.2.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has paid most of the debt by now., Most of what {who} owed is paid off., {who} is close to clear, with most of the debt paid.
+
 <a id="cast-want-debt-3"></a>
 
 ### cast.want.debt.3
@@ -12791,6 +12977,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has paid off the last of the debt, and walks taller for it.
+
+<a id="cast-want-debt-3-more"></a>
+
+### cast.want.debt.3.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has cleared the last of the debt, and holds their head up for it., The debt is paid in full, and {who} stands straighter for it., {who} owes nothing now, and it shows in how they carry themselves.
 
 <a id="cast-want-feast-0"></a>
 
@@ -12800,6 +12994,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} wants to give the town a feast, the first in years.
 
+<a id="cast-want-feast-0-more"></a>
+
+### cast.want.feast.0.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} means to give the town a feast, its first in years., {who} wants to hold a feast for the whole town, the first for years., It has been years since the town had a feast, and {who} wants to give one.
+
 <a id="cast-want-feast-1"></a>
 
 ### cast.want.feast.1
@@ -12807,6 +13009,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} has the tables borrowed and the hall swept.
+
+<a id="cast-want-feast-1-more"></a>
+
+### cast.want.feast.1.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has borrowed the tables and swept out the hall., The hall is swept and the tables borrowed, thanks to {who}., {who} has tables in from the neighbours and the hall swept clean.
 
 <a id="cast-want-feast-2"></a>
 
@@ -12816,6 +13026,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} has the meat roasting and the musicians asked.
 
+<a id="cast-want-feast-2-more"></a>
+
+### cast.want.feast.2.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has the meat on the spit and the musicians asked to play., The meat is roasting, and {who} has asked the musicians., {who} has asked the musicians, and the meat is turning over the fire.
+
 <a id="cast-want-feast-3"></a>
 
 ### cast.want.feast.3
@@ -12823,6 +13041,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who}'s feast is still talked of, and nobody went home hungry.
+
+<a id="cast-want-feast-3-more"></a>
+
+### cast.want.feast.3.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: People still talk of {who}'s feast, and nobody left it hungry., {who}'s feast is still the talk of the town. Everyone ate their fill., Nobody went home hungry from {who}'s feast, and the town still speaks of it.
 
 <a id="cast-want-forge-0"></a>
 
@@ -12832,6 +13058,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} wants to set up a forge, so the town needn't send away for nails.
 
+<a id="cast-want-forge-0-more"></a>
+
+### cast.want.forge.0.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} wants a forge in town, so nobody need send away for nails., {who} means to build a forge, so the town can make its own nails., {who} is tired of sending away for nails, and wants to set up a forge.
+
 <a id="cast-want-forge-1"></a>
 
 ### cast.want.forge.1
@@ -12839,6 +13073,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} has a forge built, but no bellows yet.
+
+<a id="cast-want-forge-1-more"></a>
+
+### cast.want.forge.1.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has the forge built, though there are no bellows yet., The forge is up, and {who} only lacks the bellows., {who} has finished the forge, all but the bellows.
 
 <a id="cast-want-forge-2"></a>
 
@@ -12848,6 +13090,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} has the bellows hung and the first fire lit.
 
+<a id="cast-want-forge-2-more"></a>
+
+### cast.want.forge.2.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has hung the bellows and lit the first fire., The bellows are up, and {who} has the first fire going., {who} has the forge's first fire burning, with the bellows hung.
+
 <a id="cast-want-forge-3"></a>
 
 ### cast.want.forge.3
@@ -12855,6 +13105,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who}'s forge rings from dawn, and the town buys its nails there now.
+
+<a id="cast-want-forge-3-more"></a>
+
+### cast.want.forge.3.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who}'s forge rings from first light, and the town gets its nails there now., The town buys its nails from {who}'s forge now, and the hammer goes from dawn., From dawn you can hear {who}'s forge, and nobody sends away for nails anymore.
 
 <a id="cast-want-healer-0"></a>
 
@@ -12864,6 +13122,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} wants the town to have a healer of its own, and has a room for one.
 
+<a id="cast-want-healer-0-more"></a>
+
+### cast.want.healer.0.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has a room set aside, and wants the town to have its own healer., {who} wants a healer to live in town, and has a room for one., The town has no healer of its own, and {who} has a room to offer one.
+
 <a id="cast-want-healer-1"></a>
 
 ### cast.want.healer.1
@@ -12871,6 +13137,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} has found a healer willing to come, if the room is made ready.
+
+<a id="cast-want-healer-1-more"></a>
+
+### cast.want.healer.1.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has a healer willing to come, once the room is ready., A healer has agreed to come, {who} says, if the room is got ready., {who} has found a healer who will come if the room is made ready.
 
 <a id="cast-want-healer-2"></a>
 
@@ -12880,6 +13154,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} has the room ready and the healer on the road.
 
+<a id="cast-want-healer-2-more"></a>
+
+### cast.want.healer.2.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has readied the room, and the healer is on the way., The room is ready, and {who} says the healer is on the road., {who} has the room made up, and the healer is travelling here.
+
 <a id="cast-want-healer-3"></a>
 
 ### cast.want.healer.3
@@ -12887,6 +13169,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} brought a healer to town, and nobody walks a day for a poultice now.
+
+<a id="cast-want-healer-3-more"></a>
+
+### cast.want.healer.3.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} brought a healer to town, and nobody has to walk a day for a poultice anymore., The town has a healer now, thanks to {who}, and poultices are close at hand., Since {who} brought the healer, no one walks a day for a poultice.
 
 <a id="cast-want-herd-0"></a>
 
@@ -12896,6 +13186,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} hopes to start a herd of their own, and has their eye on two heifers.
 
+<a id="cast-want-herd-0-more"></a>
+
+### cast.want.herd.0.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} wants a herd of their own, and has two heifers in mind., {who} is hoping to start a herd, and has picked out two heifers., {who} has their heart set on two heifers, to start a herd of their own.
+
 <a id="cast-want-herd-1"></a>
 
 ### cast.want.herd.1
@@ -12903,6 +13201,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} has the heifers bought, and the fence is half done.
+
+<a id="cast-want-herd-1-more"></a>
+
+### cast.want.herd.1.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has bought the heifers, and the fence is halfway up., The heifers are bought, and {who} has half the fence up., {who} has two heifers now, and half a fence to keep them.
 
 <a id="cast-want-herd-2"></a>
 
@@ -12912,6 +13218,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} has the fence done and a calf on the way.
 
+<a id="cast-want-herd-2-more"></a>
+
+### cast.want.herd.2.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has finished the fence, and a calf is on the way., The fence is done, and {who} is expecting a calf., {who} has a calf coming, and the fence all done.
+
 <a id="cast-want-herd-3"></a>
 
 ### cast.want.herd.3
@@ -12919,6 +13233,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who}'s herd grazes the common now, and there is milk for the street.
+
+<a id="cast-want-herd-3-more"></a>
+
+### cast.want.herd.3.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who}'s herd is out on the common, and the street has milk., The common has {who}'s herd on it now, with milk for the whole street., {who} has a herd grazing the common, and the street never lacks milk.
 
 <a id="cast-want-match-0"></a>
 
@@ -12928,6 +13250,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} hopes to see their eldest married, and is looking about.
 
+<a id="cast-want-match-0-more"></a>
+
+### cast.want.match.0.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} wants to see their eldest wed, and is looking around for a match., {who} is hoping to find a match for their eldest., {who} keeps an eye out for someone for their eldest to marry.
+
 <a id="cast-want-match-1"></a>
 
 ### cast.want.match.1
@@ -12935,6 +13265,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has found a match for their eldest.
+
+<a id="cast-want-match-1-more"></a>
+
+### cast.want.match.1.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has found someone for their eldest to marry., A match has been found for {who}'s eldest., {who} has settled on a match for their eldest.
 
 <a id="cast-want-match-2"></a>
 
@@ -12944,6 +13282,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has the wedding set for next month.
 
+<a id="cast-want-match-2-more"></a>
+
+### cast.want.match.2.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has set the wedding for next month., The wedding is fixed for next month, {who} says., {who}'s eldest is to be married next month.
+
 <a id="cast-want-match-3"></a>
 
 ### cast.want.match.3
@@ -12951,6 +13297,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} saw their eldest married, and the town danced.
+
+<a id="cast-want-match-3-more"></a>
+
+### cast.want.match.3.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who}'s eldest is married, and the town danced at the wedding., {who} watched their eldest marry, and the whole town danced., The whole town danced when {who}'s eldest was married.
 
 <a id="cast-want-mill-0"></a>
 
@@ -12960,6 +13314,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} talks of getting the old mill of the town turning again.
 
+<a id="cast-want-mill-0-more"></a>
+
+### cast.want.mill.0.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} talks of setting the town's old mill turning again., {who} wants the old mill working again., {who} has a mind to get the old mill grinding again.
+
 <a id="cast-want-mill-1"></a>
 
 ### cast.want.mill.1
@@ -12967,6 +13329,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has the mill race cleared at last.
+
+<a id="cast-want-mill-1-more"></a>
+
+### cast.want.mill.1.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has finally cleared the mill race., The mill race is clear at last, thanks to {who}., {who} has got the mill race clear, after a long while.
 
 <a id="cast-want-mill-2"></a>
 
@@ -12976,6 +13346,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has the new millstone in, and is waiting on the wheel.
 
+<a id="cast-want-mill-2-more"></a>
+
+### cast.want.mill.2.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has put in the new millstone, and now waits on the wheel., The new millstone is in, and {who} is waiting for the wheel., {who} has the millstone set, and only the wheel still to come.
+
 <a id="cast-want-mill-3"></a>
 
 ### cast.want.mill.3
@@ -12983,6 +13361,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has the mill turning; the whole town brings grain there now.
+
+<a id="cast-want-mill-3-more"></a>
+
+### cast.want.mill.3.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who}'s mill is turning, and the whole town takes its grain there., The mill turns again, and {who} grinds grain for the whole town., {who} has the old mill working, and everyone brings their grain to it now.
 
 <a id="cast-want-orchard-0"></a>
 
@@ -12992,6 +13378,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has a mind to plant an orchard on the slope above the town.
 
+<a id="cast-want-orchard-0-more"></a>
+
+### cast.want.orchard.0.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} is thinking of planting an orchard on the slope above town., {who} wants to plant an orchard on the hillside above the town., The slope above town would make a good orchard, {who} says, and means to plant one.
+
 <a id="cast-want-orchard-1"></a>
 
 ### cast.want.orchard.1
@@ -12999,6 +13393,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has the orchard dug and fenced.
+
+<a id="cast-want-orchard-1-more"></a>
+
+### cast.want.orchard.1.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has dug and fenced the ground for the orchard., The orchard ground is dug and fenced, thanks to {who}., {who} has the orchard's ground turned and a fence round it.
 
 <a id="cast-want-orchard-2"></a>
 
@@ -13008,6 +13410,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has the young trees in.
 
+<a id="cast-want-orchard-2-more"></a>
+
+### cast.want.orchard.2.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has planted the young trees., The young trees are in the ground, {who} says., {who} has set out the young trees in the orchard.
+
 <a id="cast-want-orchard-3"></a>
 
 ### cast.want.orchard.3
@@ -13015,6 +13425,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} says the orchard has taken, every tree of it.
+
+<a id="cast-want-orchard-3-more"></a>
+
+### cast.want.orchard.3.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: Every tree in {who}'s orchard has taken, they say., {who}'s orchard has taken, down to the last tree., Not one tree in {who}'s orchard has failed.
 
 <a id="cast-want-roof-0"></a>
 
@@ -13024,6 +13442,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} says the roof leaks every time it rains, and they mean to mend it.
 
+<a id="cast-want-roof-0-more"></a>
+
+### cast.want.roof.0.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who}'s roof leaks whenever it rains, and they mean to fix it., {who} is tired of the roof leaking in the rain, and plans to mend it., Rain comes through {who}'s roof every time, and they plan to mend it.
+
 <a id="cast-want-roof-1"></a>
 
 ### cast.want.roof.1
@@ -13031,6 +13457,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has the timbers in for the new roof.
+
+<a id="cast-want-roof-1-more"></a>
+
+### cast.want.roof.1.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has the timbers in for a new roof., The timbers for {who}'s new roof are in., {who} has got the new roof's timbers in place.
 
 <a id="cast-want-roof-2"></a>
 
@@ -13040,6 +13474,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has half the roof on, and sleeps dry on that side.
 
+<a id="cast-want-roof-2-more"></a>
+
+### cast.want.roof.2.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has the roof half on, and that side of the house is dry., Half of {who}'s new roof is on, and they sleep dry on that side., {who} sleeps dry on one side now, with half the roof done.
+
 <a id="cast-want-roof-3"></a>
 
 ### cast.want.roof.3
@@ -13047,6 +13489,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has a new roof, and is proud of it.
+
+<a id="cast-want-roof-3-more"></a>
+
+### cast.want.roof.3.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has a new roof over their head, and is proud of it., {who}'s new roof is finished, and they are proud of it., {who} is proud of the new roof, and it keeps the rain out.
 
 <a id="cast-want-school-0"></a>
 
@@ -13056,6 +13506,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} wants a school for the children of the town, and is asking around.
 
+<a id="cast-want-school-0-more"></a>
+
+### cast.want.school.0.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} is asking around about a school for the town's children., {who} wants the children of the town to have a school., {who} hopes to start a school for the town's children, and is asking who will help.
+
 <a id="cast-want-school-1"></a>
 
 ### cast.want.school.1
@@ -13063,6 +13521,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has found a room for the school.
+
+<a id="cast-want-school-1-more"></a>
+
+### cast.want.school.1.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has a room for the school now., A room has been found for the school, {who} says., {who} has found somewhere for the school to meet.
 
 <a id="cast-want-school-2"></a>
 
@@ -13072,6 +13538,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has a teacher for the school, at last.
 
+<a id="cast-want-school-2-more"></a>
+
+### cast.want.school.2.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has finally found a teacher for the school., The school has a teacher at last, thanks to {who}., {who} says there is a teacher for the school now.
+
 <a id="cast-want-school-3"></a>
 
 ### cast.want.school.3
@@ -13079,6 +13553,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has the school open; the children go every morning.
+
+<a id="cast-want-school-3-more"></a>
+
+### cast.want.school.3.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who}'s school is open, and the children go each morning., The children go to {who}'s school every morning now., {who} has opened the school, and it fills with children every morning.
 
 <a id="cast-want-shop-0"></a>
 
@@ -13088,6 +13570,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} wants to open a shop of their own.
 
+<a id="cast-want-shop-0-more"></a>
+
+### cast.want.shop.0.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} hopes to open a shop of their own., {who} wants a shop to call their own., {who} has a mind to open a shop.
+
 <a id="cast-want-shop-1"></a>
 
 ### cast.want.shop.1
@@ -13095,6 +13585,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has found a place for the shop.
+
+<a id="cast-want-shop-1-more"></a>
+
+### cast.want.shop.1.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has found somewhere for the shop., {who} has a place picked out for the shop., A place for {who}'s shop has been found.
 
 <a id="cast-want-shop-2"></a>
 
@@ -13104,6 +13602,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has the shop stocked.
 
+<a id="cast-want-shop-2-more"></a>
+
+### cast.want.shop.2.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has stocked the shop., {who}'s shop is stocked and waiting., The shelves of {who}'s shop are full now.
+
 <a id="cast-want-shop-3"></a>
 
 ### cast.want.shop.3
@@ -13111,6 +13617,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has the shop open, and trade is good.
+
+<a id="cast-want-shop-3-more"></a>
+
+### cast.want.shop.3.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who}'s shop is open, and doing good trade., {who} has opened the shop, and business is good., Trade is brisk at {who}'s shop now that it is open.
 
 <a id="cast-want-well-0"></a>
 
@@ -13120,6 +13634,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} says the town well has gone sour, and means to dig a new one.
 
+<a id="cast-want-well-0-more"></a>
+
+### cast.want.well.0.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} says the town well has turned sour, and plans to dig a new one., {who} means to dig a new well, since the town's has gone sour., The town well has gone bad, and {who} wants to dig another.
+
 <a id="cast-want-well-1"></a>
 
 ### cast.want.well.1
@@ -13127,6 +13649,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} has found a place to dig, where the willows grow.
+
+<a id="cast-want-well-1-more"></a>
+
+### cast.want.well.1.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has picked a spot to dig, where the willows grow., Where the willows grow, {who} has found a place to dig., {who} means to dig by the willows, and has marked the place.
 
 <a id="cast-want-well-2"></a>
 
@@ -13136,6 +13666,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who} is down to wet clay in the new well, and lining it with stone.
 
+<a id="cast-want-well-2-more"></a>
+
+### cast.want.well.2.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} has dug down to wet clay in the new well, and is lining it with stone., The new well is down to wet clay, and {who} is setting stone round its sides., {who} is lining the new well with stone, now it has reached wet clay.
+
 <a id="cast-want-well-3"></a>
 
 ### cast.want.well.3
@@ -13143,6 +13681,14 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who}'s new well draws sweet water, and the whole street fills its pails there.
+
+<a id="cast-want-well-3-more"></a>
+
+### cast.want.well.3.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who}'s new well gives sweet water, and the street fills its pails there., The street draws its water from {who}'s new well now, and it is sweet., Sweet water comes up from {who}'s new well, and everyone on the street uses it.
 
 <a id="chapter-aim-artistry"></a>
 
@@ -19631,6 +20177,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} says your help put right what {rival} left undone.
+
+<a id="deck-rivaljob-after-help-more"></a>
+
+### deck.rivaljob.after.help.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} says you set right what {rival} left half done., Thanks to you, says {who}, what {rival} left undone is put right., {who} tells you your help mended what {rival} never finished.
 
 <a id="deck-rivaljob-after-leave"></a>
 
@@ -28536,6 +29090,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} comes looking for you., You haven't waited long before {who} finds you., {who} spots you and comes over., Word that you are in {here} has got about, and {who} comes to find you.
 
+<a id="deck-visit-lead-more"></a>
+
+### deck.visit.lead.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} comes over to find you., Before long, {who} comes up to you., {who} has been looking for you, and here they are., You look up to find {who} coming your way., {who} finds you and stops for a word., It isn't long before {who} comes to see you., {who} catches sight of you and comes straight over., {who} arrives, looking for you.
+
 <a id="deck-visit-lend-a"></a>
 
 ### deck.visit.lend.a
@@ -30872,6 +31434,22 @@ Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
 
 - **options**: The children have worn a path between the house and the shed.
 
+<a id="holding-family-kids-more"></a>
+
+### holding.family.kids.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: The children run between the house and the shed so often that a path is worn in the grass., A path runs through the grass from the house to the shed, worn by the children's feet., The children go between the house and the shed so often the grass there is worn bare.
+
+<a id="holding-family-more"></a>
+
+### holding.family.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {spouse} has planted a row of beans in the garden., There is a row of beans in the garden that {spouse} put in., {spouse} keeps a row of beans going in the garden.
+
 <a id="holding-full"></a>
 
 ### holding.full
@@ -30896,6 +31474,22 @@ Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
 
 - **options**: Behind the house is your garden, with the shed at the end of it.
 
+<a id="holding-here-1-hand-more"></a>
+
+### holding.here.1.hand.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: At the back of the house is your garden, with the shed at its end., Your garden runs out behind the house to the shed at the end., The garden behind the house is yours, and the shed stands at the end of it.
+
+<a id="holding-here-1-more"></a>
+
+### holding.here.1.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: Your garden lies behind the house, with the shed at the far end., Out behind the house is your garden, and at the end of it, the shed., Behind the house you have a garden, and a shed at the bottom of it.
+
 <a id="holding-here-2"></a>
 
 ### holding.here.2
@@ -30912,6 +31506,22 @@ Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
 
 - **options**: Behind the house is your holding, and {who} is at the bench in the workshop.
 
+<a id="holding-here-2-hand-more"></a>
+
+### holding.here.2.hand.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: Your holding lies behind the house, and {who} is working at the bench in the workshop., Out the back is your holding. {who} is at the workshop bench., Behind the house is your holding, where {who} is busy at the workshop bench.
+
+<a id="holding-here-2-more"></a>
+
+### holding.here.2.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: Behind the house is your holding, the garden and the workshop that was once the shed., Your holding lies behind the house: the garden, and a workshop where the shed used to stand., Out the back is your holding. There is the garden, and the old shed is a workshop now.
+
 <a id="holding-here-3"></a>
 
 ### holding.here.3
@@ -30927,6 +31537,22 @@ Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
 Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
 
 - **options**: Behind the house is your holding; {who} is in the workshop, and what it makes goes to your stall in the square.
+
+<a id="holding-here-3-hand-more"></a>
+
+### holding.here.3.hand.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: Behind the house is your holding. {who} works in the workshop, and what it makes goes to your stall in the square., Your holding lies behind the house, with {who} in the workshop and its goods going to your stall in the square., Out the back is your holding, where {who} keeps the workshop going, and what comes of it goes to your stall in the square.
+
+<a id="holding-here-3-more"></a>
+
+### holding.here.3.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: Your holding lies behind the house, and all it makes goes to your stall in the square., Behind the house is your holding. What it makes is sold at your stall in the square., Out the back is your holding, and its goods go to your stall in the square.
 
 <a id="holding-hired"></a>
 
@@ -37504,6 +38130,14 @@ Since v51. Pack **check51f-v51** (`packs/text/check51f-v51.json`).
 
 - **options**: {who} is on the way from {from} to find you, {time} off yet.
 
+<a id="visit-coming-more"></a>
+
+### visit.coming.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} is on the road to you, and should be here before long., {who} is coming to find you, and will be here soon., {who} is making their way to you, and is not far off now., {who} has set out to find you, and should arrive soon., Before long {who} should be here. They are on their way to you., {who} is heading your way, and won't be long., {who} is coming to look for you, and should reach you soon., Soon {who} should find you here. They are already on the way.
+
 <a id="visit-here"></a>
 
 ### visit.here
@@ -37520,6 +38154,14 @@ Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 
 - **options**: Word that you are in {here} reaches {who} in {from}, and they set out to find you. It is {time} on foot., {who} hears in {from} that you are in {here}, and starts out on the road. It is {time} on foot.
 
+<a id="visit-setout-more"></a>
+
+### visit.setout.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: In {from}, {who} hears you are in {here} and sets out to find you. It is {time} on foot., {who} learns in {from} that you are in {here}, and takes the road toward you. It is {time} on foot., Someone in {from} tells {who} you are in {here}, and they set off to find you. It is {time} on foot., News that you are in {here} travels to {from}, and {who} starts out to find you. It is {time} on foot., {who} hears you are in {here}, and leaves {from} to come and find you. It is {time} on foot., Back in {from}, {who} gets word that you are in {here}, and heads out on the road. It is {time} on foot., {who} has heard in {from} that you are in {here}, and is on the road to you now. It is {time} on foot., Word of you in {here} comes to {who} in {from}, and they set out at once. It is {time} on foot.
+
 <a id="visit-setout-near"></a>
 
 ### visit.setout.near
@@ -37527,6 +38169,14 @@ Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 
 - **options**: {who} hears you are about in {here}, and leaves what they are doing to come and find you. It is {time} away., Someone tells {who} you are in {here}, and they set off to find you. It is {time} away.
+
+<a id="visit-setout-near-more"></a>
+
+### visit.setout.near.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: {who} learns you are in {here} and comes to look for you. It is {time} away., Someone mentions to {who} that you are in {here}. They put down their work and head your way. It is {time} away., {who} has heard you are in {here}, and is already on the way to you. It is {time} away., Word reaches {who} that you are about in {here}, and they come looking. It is {time} away., {who} hears talk that you are in {here} and sets out to find you. It is {time} away., A neighbour tells {who} you are in {here}, and they come straight to find you. It is {time} away., {who} hears you are in {here}, finishes what they were at, and comes to find you. It is {time} away., The news that you are in {here} reaches {who}, who sets off to find you. It is {time} away.
 
 <a id="visit-time-half"></a>
 
@@ -37575,6 +38225,14 @@ Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: People in {here} know you now. You could wait a while and see who comes looking for you., Word of you gets round {here}. If you wait, someone may come with news or a favour to ask., You could wait here in {here}; the town's people come and go, and some of them come to you.
+
+<a id="visit-wait-more"></a>
+
+### visit.wait.more
+
+Since v51. Pack **words-v51** (`packs/text/words-v51.json`).
+
+- **options**: People in {here} know your face now. Wait a while and someone may come looking for you., You are known in {here} by now. If you wait, someone may seek you out., Word of you has spread in {here}. Wait a little, and see who comes to find you., You could stay put in {here} a while. Folk who know you may come by., In {here} people know who you are. Give it time, and someone may come with news or a favour to ask., The people of {here} know you now. Wait a while, and one of them may come to you., You could linger in {here} and let people come to you. Some of them will., Folk in {here} talk of you now. If you wait, someone may turn up wanting a word.
 
 <a id="walk-ahead"></a>
 

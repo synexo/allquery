@@ -40,7 +40,18 @@ interface CastState { arcs?: Record<string, Record<number, Arc>>; start?: number
 const on = (c: GameContext) => c.version >= CAST_V && !timelessTurn();
 const today = (c: GameContext) => Math.floor(worldDay(c.clock.now()));
 const st = (c: GameContext): CastState => ((c.player as { cast?: CastState }).cast ??= {});
-const phrase = (c: GameContext, id: string, f: Record<string, string> = {}) => { const o = c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options; return o ? cap((c.version >= ARC_V ? fillTold : fill)(o[0]!, f)) : ''; };
+/** The content round, step 9 (generator v51): a line said again and again has more ways to be said (`<id>.more`), one
+ *  drawn each telling on the `words` stream (by the line and the turn). */
+export const WORDS_V = 51;
+/** The ways a line can be said now: its own options, and from v51 its `.more` ones too. */
+export function wordings(c: GameContext, id: string): string[] | undefined {
+  const o = c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options;
+  const more = c.version >= WORDS_V ? c.registry.get<{ id: string; options: string[] }>('phrases', id + '.more')?.options : undefined;
+  return o && more ? [...o, ...more] : o;
+}
+/** Which of a line's ways to say it this turn (0 with none to choose from). */
+export const wordingOf = (c: GameContext, id: string, n: number) => (n > 1 ? Math.floor(draw(c.world.S, 'words', c.player.id, id + ':' + (c.player.turn ?? 0)) * n) : 0);
+const phrase = (c: GameContext, id: string, f: Record<string, string> = {}) => { const o = wordings(c, id), fresh = c.version >= WORDS_V && !!c.registry.get('phrases', id + '.more'); return o ? cap((c.version >= ARC_V ? fillTold : fill)(o[fresh ? wordingOf(c, id, o.length) : 0]!, f)) : ''; };
 const firstName = (s: string) => s.split(/[ ,]/)[0]!;
 export const castActor = (c: GameContext, id: string): Actor | null => {
   const at = id.slice('actor@'.length).split(',').map(Number) as [number, number, number];

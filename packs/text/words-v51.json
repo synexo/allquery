@@ -1,0 +1,624 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "words-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "The content round, step 8: more ways to say the lines a long game says most often.",
+  "entries": [
+    {
+      "id": "visit.setout.near.more",
+      "options": [
+        "{who} learns you are in {here} and comes to look for you. It is {time} away.",
+        "Someone mentions to {who} that you are in {here}. They put down their work and head your way. It is {time} away.",
+        "{who} has heard you are in {here}, and is already on the way to you. It is {time} away.",
+        "Word reaches {who} that you are about in {here}, and they come looking. It is {time} away.",
+        "{who} hears talk that you are in {here} and sets out to find you. It is {time} away.",
+        "A neighbour tells {who} you are in {here}, and they come straight to find you. It is {time} away.",
+        "{who} hears you are in {here}, finishes what they were at, and comes to find you. It is {time} away.",
+        "The news that you are in {here} reaches {who}, who sets off to find you. It is {time} away."
+      ]
+    },
+    {
+      "id": "visit.setout.more",
+      "options": [
+        "In {from}, {who} hears you are in {here} and sets out to find you. It is {time} on foot.",
+        "{who} learns in {from} that you are in {here}, and takes the road toward you. It is {time} on foot.",
+        "Someone in {from} tells {who} you are in {here}, and they set off to find you. It is {time} on foot.",
+        "News that you are in {here} travels to {from}, and {who} starts out to find you. It is {time} on foot.",
+        "{who} hears you are in {here}, and leaves {from} to come and find you. It is {time} on foot.",
+        "Back in {from}, {who} gets word that you are in {here}, and heads out on the road. It is {time} on foot.",
+        "{who} has heard in {from} that you are in {here}, and is on the road to you now. It is {time} on foot.",
+        "Word of you in {here} comes to {who} in {from}, and they set out at once. It is {time} on foot."
+      ]
+    },
+    {
+      "id": "visit.coming.more",
+      "options": [
+        "{who} is on the road to you, and should be here before long.",
+        "{who} is coming to find you, and will be here soon.",
+        "{who} is making their way to you, and is not far off now.",
+        "{who} has set out to find you, and should arrive soon.",
+        "Before long {who} should be here. They are on their way to you.",
+        "{who} is heading your way, and won't be long.",
+        "{who} is coming to look for you, and should reach you soon.",
+        "Soon {who} should find you here. They are already on the way."
+      ]
+    },
+    {
+      "id": "visit.wait.more",
+      "options": [
+        "People in {here} know your face now. Wait a while and someone may come looking for you.",
+        "You are known in {here} by now. If you wait, someone may seek you out.",
+        "Word of you has spread in {here}. Wait a little, and see who comes to find you.",
+        "You could stay put in {here} a while. Folk who know you may come by.",
+        "In {here} people know who you are. Give it time, and someone may come with news or a favour to ask.",
+        "The people of {here} know you now. Wait a while, and one of them may come to you.",
+        "You could linger in {here} and let people come to you. Some of them will.",
+        "Folk in {here} talk of you now. If you wait, someone may turn up wanting a word."
+      ]
+    },
+    {
+      "id": "deck.visit.lead.more",
+      "options": [
+        "{who} comes over to find you.",
+        "Before long, {who} comes up to you.",
+        "{who} has been looking for you, and here they are.",
+        "You look up to find {who} coming your way.",
+        "{who} finds you and stops for a word.",
+        "It isn't long before {who} comes to see you.",
+        "{who} catches sight of you and comes straight over.",
+        "{who} arrives, looking for you."
+      ]
+    },
+    {
+      "id": "arc.odds.even.more",
+      "options": [
+        "as though it might go well or badly",
+        "as though it hangs in the balance",
+        "as though nobody can say yet how it will turn out",
+        "as though it could still turn out either way",
+        "as though it stands at even odds"
+      ]
+    },
+    {
+      "id": "arc.odds.poor.more",
+      "options": [
+        "as though it might well fail",
+        "as though it could come to nothing at all",
+        "unlikely to come to much",
+        "as though the odds are against it",
+        "as though it may not last"
+      ]
+    },
+    {
+      "id": "arc.odds.good.more",
+      "options": [
+        "likely to come good",
+        "as though it will hold",
+        "as though it should work out",
+        "set to come good",
+        "as though it will last"
+      ]
+    },
+    {
+      "id": "deck.rivaljob.after.help.more",
+      "options": [
+        "{who} says you set right what {rival} left half done.",
+        "Thanks to you, says {who}, what {rival} left undone is put right.",
+        "{who} tells you your help mended what {rival} never finished."
+      ]
+    },
+    {
+      "id": "holding.family.kids.more",
+      "options": [
+        "The children run between the house and the shed so often that a path is worn in the grass.",
+        "A path runs through the grass from the house to the shed, worn by the children's feet.",
+        "The children go between the house and the shed so often the grass there is worn bare."
+      ]
+    },
+    {
+      "id": "holding.family.more",
+      "options": [
+        "{spouse} has planted a row of beans in the garden.",
+        "There is a row of beans in the garden that {spouse} put in.",
+        "{spouse} keeps a row of beans going in the garden."
+      ]
+    },
+    {
+      "id": "holding.here.1.more",
+      "options": [
+        "Your garden lies behind the house, with the shed at the far end.",
+        "Out behind the house is your garden, and at the end of it, the shed.",
+        "Behind the house you have a garden, and a shed at the bottom of it."
+      ]
+    },
+    {
+      "id": "holding.here.1.hand.more",
+      "options": [
+        "At the back of the house is your garden, with the shed at its end.",
+        "Your garden runs out behind the house to the shed at the end.",
+        "The garden behind the house is yours, and the shed stands at the end of it."
+      ]
+    },
+    {
+      "id": "holding.here.2.more",
+      "options": [
+        "Behind the house is your holding, the garden and the workshop that was once the shed.",
+        "Your holding lies behind the house: the garden, and a workshop where the shed used to stand.",
+        "Out the back is your holding. There is the garden, and the old shed is a workshop now."
+      ]
+    },
+    {
+      "id": "holding.here.2.hand.more",
+      "options": [
+        "Your holding lies behind the house, and {who} is working at the bench in the workshop.",
+        "Out the back is your holding. {who} is at the workshop bench.",
+        "Behind the house is your holding, where {who} is busy at the workshop bench."
+      ]
+    },
+    {
+      "id": "holding.here.3.more",
+      "options": [
+        "Your holding lies behind the house, and all it makes goes to your stall in the square.",
+        "Behind the house is your holding. What it makes is sold at your stall in the square.",
+        "Out the back is your holding, and its goods go to your stall in the square."
+      ]
+    },
+    {
+      "id": "holding.here.3.hand.more",
+      "options": [
+        "Behind the house is your holding. {who} works in the workshop, and what it makes goes to your stall in the square.",
+        "Your holding lies behind the house, with {who} in the workshop and its goods going to your stall in the square.",
+        "Out the back is your holding, where {who} keeps the workshop going, and what comes of it goes to your stall in the square."
+      ]
+    },
+    {
+      "id": "cast.want.boat.0.more",
+      "options": [
+        "{who} has started on a boat in the yard, and hopes to have it done by spring.",
+        "In the yard, {who} is building a boat, to be ready come spring.",
+        "{who} says the boat in the yard will be finished by spring."
+      ]
+    },
+    {
+      "id": "cast.want.boat.1.more",
+      "options": [
+        "{who} has the ribs of the boat standing.",
+        "The boat's ribs are up in {who}'s yard.",
+        "{who} has got the ribs up on the boat."
+      ]
+    },
+    {
+      "id": "cast.want.boat.2.more",
+      "options": [
+        "{who} has finished planking the boat, and is caulking the seams.",
+        "The boat is planked now, and {who} is working the caulk into it.",
+        "{who} is caulking the boat, now that the planks are on."
+      ]
+    },
+    {
+      "id": "cast.want.boat.3.more",
+      "options": [
+        "{who} has the boat in the water, and the whole street turned out to see.",
+        "The whole street came to watch {who} launch the boat.",
+        "{who}'s boat is afloat, and everyone on the street was there to see it go in."
+      ]
+    },
+    {
+      "id": "cast.want.bounds.0.more",
+      "options": [
+        "{who} is at odds with a neighbour over where a field ends, and wants it settled fairly.",
+        "{who} disagrees with a neighbour over a field's edge, and wants a fair answer.",
+        "A quarrel over where a field ends has {who} at odds with a neighbour, and they want it settled fairly."
+      ]
+    },
+    {
+      "id": "cast.want.bounds.1.more",
+      "options": [
+        "{who} has found the old stones that once marked the bounds.",
+        "The old boundary stones have turned up, and {who} has found them all.",
+        "{who} has dug up the old stones that used to mark the bounds."
+      ]
+    },
+    {
+      "id": "cast.want.bounds.2.more",
+      "options": [
+        "{who} has got both families to agree to walk the bounds together.",
+        "Both families have agreed with {who} to walk the bounds side by side.",
+        "{who} has talked both families into walking the bounds together."
+      ]
+    },
+    {
+      "id": "cast.want.bounds.3.more",
+      "options": [
+        "New stones mark {who}'s bounds now, and the quarrel is done.",
+        "{who} has new stones along the bounds, and the quarrel is settled.",
+        "The quarrel is over, and {who}'s bounds are set with new stones."
+      ]
+    },
+    {
+      "id": "cast.want.debt.0.more",
+      "options": [
+        "{who} owes more than they can pay, and it weighs on them.",
+        "{who} is in debt past what they can pay, and frets about it.",
+        "{who} has a debt they can't pay, and it keeps them up at night."
+      ]
+    },
+    {
+      "id": "cast.want.debt.1.more",
+      "options": [
+        "{who} has paid back some of what they owe.",
+        "{who} has made a start on paying the debt.",
+        "Part of {who}'s debt is paid now."
+      ]
+    },
+    {
+      "id": "cast.want.debt.2.more",
+      "options": [
+        "{who} has paid most of the debt by now.",
+        "Most of what {who} owed is paid off.",
+        "{who} is close to clear, with most of the debt paid."
+      ]
+    },
+    {
+      "id": "cast.want.debt.3.more",
+      "options": [
+        "{who} has cleared the last of the debt, and holds their head up for it.",
+        "The debt is paid in full, and {who} stands straighter for it.",
+        "{who} owes nothing now, and it shows in how they carry themselves."
+      ]
+    },
+    {
+      "id": "cast.want.feast.0.more",
+      "options": [
+        "{who} means to give the town a feast, its first in years.",
+        "{who} wants to hold a feast for the whole town, the first for years.",
+        "It has been years since the town had a feast, and {who} wants to give one."
+      ]
+    },
+    {
+      "id": "cast.want.feast.1.more",
+      "options": [
+        "{who} has borrowed the tables and swept out the hall.",
+        "The hall is swept and the tables borrowed, thanks to {who}.",
+        "{who} has tables in from the neighbours and the hall swept clean."
+      ]
+    },
+    {
+      "id": "cast.want.feast.2.more",
+      "options": [
+        "{who} has the meat on the spit and the musicians asked to play.",
+        "The meat is roasting, and {who} has asked the musicians.",
+        "{who} has asked the musicians, and the meat is turning over the fire."
+      ]
+    },
+    {
+      "id": "cast.want.feast.3.more",
+      "options": [
+        "People still talk of {who}'s feast, and nobody left it hungry.",
+        "{who}'s feast is still the talk of the town. Everyone ate their fill.",
+        "Nobody went home hungry from {who}'s feast, and the town still speaks of it."
+      ]
+    },
+    {
+      "id": "cast.want.forge.0.more",
+      "options": [
+        "{who} wants a forge in town, so nobody need send away for nails.",
+        "{who} means to build a forge, so the town can make its own nails.",
+        "{who} is tired of sending away for nails, and wants to set up a forge."
+      ]
+    },
+    {
+      "id": "cast.want.forge.1.more",
+      "options": [
+        "{who} has the forge built, though there are no bellows yet.",
+        "The forge is up, and {who} only lacks the bellows.",
+        "{who} has finished the forge, all but the bellows."
+      ]
+    },
+    {
+      "id": "cast.want.forge.2.more",
+      "options": [
+        "{who} has hung the bellows and lit the first fire.",
+        "The bellows are up, and {who} has the first fire going.",
+        "{who} has the forge's first fire burning, with the bellows hung."
+      ]
+    },
+    {
+      "id": "cast.want.forge.3.more",
+      "options": [
+        "{who}'s forge rings from first light, and the town gets its nails there now.",
+        "The town buys its nails from {who}'s forge now, and the hammer goes from dawn.",
+        "From dawn you can hear {who}'s forge, and nobody sends away for nails anymore."
+      ]
+    },
+    {
+      "id": "cast.want.healer.0.more",
+      "options": [
+        "{who} has a room set aside, and wants the town to have its own healer.",
+        "{who} wants a healer to live in town, and has a room for one.",
+        "The town has no healer of its own, and {who} has a room to offer one."
+      ]
+    },
+    {
+      "id": "cast.want.healer.1.more",
+      "options": [
+        "{who} has a healer willing to come, once the room is ready.",
+        "A healer has agreed to come, {who} says, if the room is got ready.",
+        "{who} has found a healer who will come if the room is made ready."
+      ]
+    },
+    {
+      "id": "cast.want.healer.2.more",
+      "options": [
+        "{who} has readied the room, and the healer is on the way.",
+        "The room is ready, and {who} says the healer is on the road.",
+        "{who} has the room made up, and the healer is travelling here."
+      ]
+    },
+    {
+      "id": "cast.want.healer.3.more",
+      "options": [
+        "{who} brought a healer to town, and nobody has to walk a day for a poultice anymore.",
+        "The town has a healer now, thanks to {who}, and poultices are close at hand.",
+        "Since {who} brought the healer, no one walks a day for a poultice."
+      ]
+    },
+    {
+      "id": "cast.want.herd.0.more",
+      "options": [
+        "{who} wants a herd of their own, and has two heifers in mind.",
+        "{who} is hoping to start a herd, and has picked out two heifers.",
+        "{who} has their heart set on two heifers, to start a herd of their own."
+      ]
+    },
+    {
+      "id": "cast.want.herd.1.more",
+      "options": [
+        "{who} has bought the heifers, and the fence is halfway up.",
+        "The heifers are bought, and {who} has half the fence up.",
+        "{who} has two heifers now, and half a fence to keep them."
+      ]
+    },
+    {
+      "id": "cast.want.herd.2.more",
+      "options": [
+        "{who} has finished the fence, and a calf is on the way.",
+        "The fence is done, and {who} is expecting a calf.",
+        "{who} has a calf coming, and the fence all done."
+      ]
+    },
+    {
+      "id": "cast.want.herd.3.more",
+      "options": [
+        "{who}'s herd is out on the common, and the street has milk.",
+        "The common has {who}'s herd on it now, with milk for the whole street.",
+        "{who} has a herd grazing the common, and the street never lacks milk."
+      ]
+    },
+    {
+      "id": "cast.want.match.0.more",
+      "options": [
+        "{who} wants to see their eldest wed, and is looking around for a match.",
+        "{who} is hoping to find a match for their eldest.",
+        "{who} keeps an eye out for someone for their eldest to marry."
+      ]
+    },
+    {
+      "id": "cast.want.match.1.more",
+      "options": [
+        "{who} has found someone for their eldest to marry.",
+        "A match has been found for {who}'s eldest.",
+        "{who} has settled on a match for their eldest."
+      ]
+    },
+    {
+      "id": "cast.want.match.2.more",
+      "options": [
+        "{who} has set the wedding for next month.",
+        "The wedding is fixed for next month, {who} says.",
+        "{who}'s eldest is to be married next month."
+      ]
+    },
+    {
+      "id": "cast.want.match.3.more",
+      "options": [
+        "{who}'s eldest is married, and the town danced at the wedding.",
+        "{who} watched their eldest marry, and the whole town danced.",
+        "The whole town danced when {who}'s eldest was married."
+      ]
+    },
+    {
+      "id": "cast.want.mill.0.more",
+      "options": [
+        "{who} talks of setting the town's old mill turning again.",
+        "{who} wants the old mill working again.",
+        "{who} has a mind to get the old mill grinding again."
+      ]
+    },
+    {
+      "id": "cast.want.mill.1.more",
+      "options": [
+        "{who} has finally cleared the mill race.",
+        "The mill race is clear at last, thanks to {who}.",
+        "{who} has got the mill race clear, after a long while."
+      ]
+    },
+    {
+      "id": "cast.want.mill.2.more",
+      "options": [
+        "{who} has put in the new millstone, and now waits on the wheel.",
+        "The new millstone is in, and {who} is waiting for the wheel.",
+        "{who} has the millstone set, and only the wheel still to come."
+      ]
+    },
+    {
+      "id": "cast.want.mill.3.more",
+      "options": [
+        "{who}'s mill is turning, and the whole town takes its grain there.",
+        "The mill turns again, and {who} grinds grain for the whole town.",
+        "{who} has the old mill working, and everyone brings their grain to it now."
+      ]
+    },
+    {
+      "id": "cast.want.orchard.0.more",
+      "options": [
+        "{who} is thinking of planting an orchard on the slope above town.",
+        "{who} wants to plant an orchard on the hillside above the town.",
+        "The slope above town would make a good orchard, {who} says, and means to plant one."
+      ]
+    },
+    {
+      "id": "cast.want.orchard.1.more",
+      "options": [
+        "{who} has dug and fenced the ground for the orchard.",
+        "The orchard ground is dug and fenced, thanks to {who}.",
+        "{who} has the orchard's ground turned and a fence round it."
+      ]
+    },
+    {
+      "id": "cast.want.orchard.2.more",
+      "options": [
+        "{who} has planted the young trees.",
+        "The young trees are in the ground, {who} says.",
+        "{who} has set out the young trees in the orchard."
+      ]
+    },
+    {
+      "id": "cast.want.orchard.3.more",
+      "options": [
+        "Every tree in {who}'s orchard has taken, they say.",
+        "{who}'s orchard has taken, down to the last tree.",
+        "Not one tree in {who}'s orchard has failed."
+      ]
+    },
+    {
+      "id": "cast.want.roof.0.more",
+      "options": [
+        "{who}'s roof leaks whenever it rains, and they mean to fix it.",
+        "{who} is tired of the roof leaking in the rain, and plans to mend it.",
+        "Rain comes through {who}'s roof every time, and they plan to mend it."
+      ]
+    },
+    {
+      "id": "cast.want.roof.1.more",
+      "options": [
+        "{who} has the timbers in for a new roof.",
+        "The timbers for {who}'s new roof are in.",
+        "{who} has got the new roof's timbers in place."
+      ]
+    },
+    {
+      "id": "cast.want.roof.2.more",
+      "options": [
+        "{who} has the roof half on, and that side of the house is dry.",
+        "Half of {who}'s new roof is on, and they sleep dry on that side.",
+        "{who} sleeps dry on one side now, with half the roof done."
+      ]
+    },
+    {
+      "id": "cast.want.roof.3.more",
+      "options": [
+        "{who} has a new roof over their head, and is proud of it.",
+        "{who}'s new roof is finished, and they are proud of it.",
+        "{who} is proud of the new roof, and it keeps the rain out."
+      ]
+    },
+    {
+      "id": "cast.want.school.0.more",
+      "options": [
+        "{who} is asking around about a school for the town's children.",
+        "{who} wants the children of the town to have a school.",
+        "{who} hopes to start a school for the town's children, and is asking who will help."
+      ]
+    },
+    {
+      "id": "cast.want.school.1.more",
+      "options": [
+        "{who} has a room for the school now.",
+        "A room has been found for the school, {who} says.",
+        "{who} has found somewhere for the school to meet."
+      ]
+    },
+    {
+      "id": "cast.want.school.2.more",
+      "options": [
+        "{who} has finally found a teacher for the school.",
+        "The school has a teacher at last, thanks to {who}.",
+        "{who} says there is a teacher for the school now."
+      ]
+    },
+    {
+      "id": "cast.want.school.3.more",
+      "options": [
+        "{who}'s school is open, and the children go each morning.",
+        "The children go to {who}'s school every morning now.",
+        "{who} has opened the school, and it fills with children every morning."
+      ]
+    },
+    {
+      "id": "cast.want.shop.0.more",
+      "options": [
+        "{who} hopes to open a shop of their own.",
+        "{who} wants a shop to call their own.",
+        "{who} has a mind to open a shop."
+      ]
+    },
+    {
+      "id": "cast.want.shop.1.more",
+      "options": [
+        "{who} has found somewhere for the shop.",
+        "{who} has a place picked out for the shop.",
+        "A place for {who}'s shop has been found."
+      ]
+    },
+    {
+      "id": "cast.want.shop.2.more",
+      "options": [
+        "{who} has stocked the shop.",
+        "{who}'s shop is stocked and waiting.",
+        "The shelves of {who}'s shop are full now."
+      ]
+    },
+    {
+      "id": "cast.want.shop.3.more",
+      "options": [
+        "{who}'s shop is open, and doing good trade.",
+        "{who} has opened the shop, and business is good.",
+        "Trade is brisk at {who}'s shop now that it is open."
+      ]
+    },
+    {
+      "id": "cast.want.well.0.more",
+      "options": [
+        "{who} says the town well has turned sour, and plans to dig a new one.",
+        "{who} means to dig a new well, since the town's has gone sour.",
+        "The town well has gone bad, and {who} wants to dig another."
+      ]
+    },
+    {
+      "id": "cast.want.well.1.more",
+      "options": [
+        "{who} has picked a spot to dig, where the willows grow.",
+        "Where the willows grow, {who} has found a place to dig.",
+        "{who} means to dig by the willows, and has marked the place."
+      ]
+    },
+    {
+      "id": "cast.want.well.2.more",
+      "options": [
+        "{who} has dug down to wet clay in the new well, and is lining it with stone.",
+        "The new well is down to wet clay, and {who} is setting stone round its sides.",
+        "{who} is lining the new well with stone, now it has reached wet clay."
+      ]
+    },
+    {
+      "id": "cast.want.well.3.more",
+      "options": [
+        "{who}'s new well gives sweet water, and the street fills its pails there.",
+        "The street draws its water from {who}'s new well now, and it is sweet.",
+        "Sweet water comes up from {who}'s new well, and everyone on the street uses it."
+      ]
+    }
+  ]
+}

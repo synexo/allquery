@@ -51,6 +51,7 @@ import { actNow, ACTS, homeTonight, pieceHooks, pieceWords, standingFor } from '
 import { DECKS, deckOf, WANT_PAY, type Deck, type DOpt, type Eff } from './decks.js';
 import { encounterHooks, resumeTravel } from './transport.js';
 import { combatSystem } from './combat.js';
+import { wordings, wordingOf, WORDS_V } from './cast.js';
 import { arcChance, arcMod, arcResult, arcThing, arcVariant, noteCrisis, ARC_MORE_V, ARC_V, castTown, helpCast, waitingHooks, wantKind, wantRound, wantStage, STAGES } from './cast.js';
 import { waitHooks } from './circuit.js';
 import { sellFactorHooks } from './town.js';
@@ -124,6 +125,8 @@ const hh = (c: GameContext) => (c.player as { household?: Household & { nights?:
 const options = (c: GameContext, id: string) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options;
 const has = (c: GameContext, id: string) => !!options(c, id);
 /** A phrase, the n-th of its options (a scene that comes round is told a new way each time). */
+/** The content round, step 9: a line said again and again, told a fresh way each time (its `.more` wordings too). */
+const said = (c: GameContext, id: string, f: Record<string, string> = {}) => { const w = c.version >= WORDS_V && options(c, id + '.more') ? wordings(c, id) : undefined; return w ? cap((c.version >= TOLD_V ? fillTold : fill)(w[wordingOf(c, id, w.length)]!, f)) : phrase(c, id, f); };
 const phrase = (c: GameContext, id: string, f: Record<string, string> = {}, n = 0) => { const o0 = options(c, id), more = n > 0 ? options(c, id + '.more') : undefined; const o = o0 && more ? [...o0, ...more] : o0; return cap((c.version >= TOLD_V ? fillTold : fill)(o ? o[n % o.length]! : id, f)); };
 /** Version 51 (round 41): what is put into a scene's words agrees with it (engine/text.ts `fillTold`). */
 export const TOLD_V = 51;
@@ -322,7 +325,7 @@ function wordsFor(c: GameContext, I: Inst): Record<string, string> {
     child: heirName(c) ?? 'your child', price: money(TIE_COIN, localCurrency(c)),
     // (the core loop, item 2: what a want is about, and how its ending looks as things stand)
     ...(I.deck.startsWith('expedition.') ? { kin: phrase(c, 'exp.kin.' + (I.act ?? '0')).toLowerCase() } : {}),
-    ...(I.deck.startsWith('arc.') || I.deck === 'beat.any.want' ? { thing: arcThing(c, wantKind(c, I.who)), odds: phrase(c, 'arc.odds.' + oddsWord(arcChance(c, I.who))).replace(/^./, (x) => x.toLowerCase()) } : {}),
+    ...(I.deck.startsWith('arc.') || I.deck === 'beat.any.want' ? { thing: arcThing(c, wantKind(c, I.who)), odds: said(c, 'arc.odds.' + oddsWord(arcChance(c, I.who))).replace(/^./, (x) => x.toLowerCase()) } : {}),
   };
 }
 const oddsWord = (p: number) => (p >= 0.7 ? 'good' : p >= 0.45 ? 'even' : 'poor');
@@ -431,7 +434,7 @@ function deckLines(c: GameContext, id: string, I: Inst): Line[] {
   }
   else if (D.role === 'site' && I.beat === 'a') setup = phrase(c, has(c, 'deck.site.' + I.act + '.a') ? 'deck.site.' + I.act + '.a' : 'deck.site.any.a', f, I.v);
   else setup = phrase(c, 'deck.' + D.id + '.' + I.beat, f, I.v);
-  if (I.visit && I.beat === 'a') setup = phrase(c, 'deck.visit.lead', { ...f, here: c.world.places.settlementAt(...(c.pos().slice(0, 2) as [number, number]))?.s.name ?? f.town! }, I.v) + ' ' + setup;
+  if (I.visit && I.beat === 'a') setup = (c.version >= WORDS_V ? said : phrase)(c, 'deck.visit.lead', { ...f, here: c.world.places.settlementAt(...(c.pos().slice(0, 2) as [number, number]))?.s.name ?? f.town! }, I.v) + ' ' + setup;
   const real = realCmds(c, D, I);
   const ways = I.deck === 'beat.any.want' && I.beat === 'a' && c.version >= WAYS_V;
   // (the core loop, item 2: an answer that costs coin is offered only when it can be paid, and last unless the purse is
@@ -558,7 +561,7 @@ function aftermaths(c: GameContext, C: Circuit): Line[] {
       if (sq.id !== I.town) continue;
       I.shown = true;
       const pid = 'deck.' + I.deck + '.after.' + I.done.w + (I.done.ok ? '' : '.fail');
-      if (has(c, pid)) out.push({ t: 'event', s: phrase(c, pid, wordsFor(c, I)) });
+      if (has(c, pid)) out.push({ t: 'event', s: said(c, pid, wordsFor(c, I)) });
       continue;
     }
     if (D.role === 'costly' || D.id === 'beat.any.favour' && I.done.w === 'carry') { if (D.role === 'costly') I.shown = true; continue; }
@@ -575,7 +578,7 @@ function aftermaths(c: GameContext, C: Circuit): Line[] {
     if (I.later && I.done.ok) pay(c, 'faucet:scene', playerAccount(c.player.id), I.later, localCurrency(c), 'scene later ' + id);
     const base = D.role === 'piece' || D.role === 'setback' ? 'deck.' + D.role + '.' + D.d + '.after.' + I.done.w : 'deck.' + D.id + '.after.' + I.done.w;
     const pid = has(c, base + v) ? base + v : has(c, base) ? base : D.role === 'piece' && has(c, 'deck.piece.after.' + I.done.w) ? 'deck.piece.after.' + I.done.w : D.role === 'setback' ? 'deck.setback.after.' + I.done.w : '';
-    if (pid) out.push({ t: 'event', s: phrase(c, pid, wordsFor(c, I), I.v) });
+    if (pid) out.push({ t: 'event', s: c.version >= WORDS_V && options(c, pid + '.more') ? said(c, pid, wordsFor(c, I)) : phrase(c, pid, wordsFor(c, I), I.v) });
   }
   if (out.length) (c.player.tally ??= {})['aftermath'] = ((c.player.tally ??= {})['aftermath'] ?? 0) + out.length;
   return out;
@@ -864,7 +867,7 @@ function comingTick(c: GameContext): Line[] {
   s.coming = { id: v.id, deck: v.D.id, who: v.who, town: v.town, ...(v.act ? { act: v.act } : {}), ...(v.job ? { job: v.job } : {}), at, until, m, meet: here!.id, room: c.key(), from,
     ...(v.D.id === 'visit.court' ? { court: true } : {}), ...(v.id.startsWith('collect:') ? { collect: true } : {}) };
   const who = nameOf(c, v.who), same = from === here?.name;
-  return [{ t: 'event', s: phrase(c, same ? 'visit.setout.near' : 'visit.setout', { who, here: here?.name ?? '', from, time: minWords(c, m) }) }];
+  return [{ t: 'event', s: said(c, same ? 'visit.setout.near' : 'visit.setout', { who, here: here?.name ?? '', from, time: minWords(c, m) }) }];
 }
 /** Phase 3b: a job done for someone of the home country, and the player in one of its towns: waiting brings them for it,
  * before the way back to their door. */
@@ -899,7 +902,7 @@ const visitWait = (c: GameContext): Offer | null => {
     // (one wait at a time: with an hour or more still to go, the hours pass at other things in the town, not in waits)
     if (far && waited(c)) return null;
     if (far) return { cmd: 'wait', keep: true, about: 'visit:' + k.who, say: phrase(c, 'visit.coming.far', { who: nameOf(c, k.who), from: k.from || 'their home', time: minWords(c, Math.ceil(left / realMsFor(1))) }) + ' You could try: wait.' };
-    return { cmd: 'wait', keep: true, about: 'visit:' + k.who, say: phrase(c, 'visit.coming', { who: nameOf(c, k.who) }) + ' You could try: wait.' };
+    return { cmd: 'wait', keep: true, about: 'visit:' + k.who, say: said(c, 'visit.coming', { who: nameOf(c, k.who) }) + ' You could try: wait.' };
   }
   // (the core loop: while the day's place lies elsewhere, nobody new comes to a wait here)
   if (held(c, 'visit')) return null;
@@ -910,7 +913,7 @@ const visitWait = (c: GameContext): Offer | null => {
   if (c.version >= ONCE_TOWN_V && homeTonight(c)) return null;
   if ((c.player.quests ?? []).some((q) => q.state === 'open' && (q.until - c.clock.now() < realMsFor(DAY_MIN) || q.home === c.key()))) return null;
   const town = c.world.places.settlementAt(...(c.pos().slice(0, 2) as [number, number]))?.s;
-  return town ? { cmd: 'wait', keep: true, about: 'visit', say: phrase(c, 'visit.wait', { here: town.name }, pickOf(c, 'vw', String(c.player.turn ?? 0), 3)) + ' You could try: wait.' } : null;
+  return town ? { cmd: 'wait', keep: true, about: 'visit', say: (c.version >= WORDS_V ? said(c, 'visit.wait', { here: town.name }) : phrase(c, 'visit.wait', { here: town.name }, pickOf(c, 'vw', String(c.player.turn ?? 0), 3))) + ' You could try: wait.' } : null;
 };
 nextOffers.splice(1, 0, visitWait);
 /** A walk elsewhere that something earlier offers (a destiny's next town, an act's) waits for the visitor first (from check

@@ -70,7 +70,8 @@ describe('version 51: visitors who travel, and typed play', () => {
       const T = C.towns.find((t) => C.cast.filter((id) => lives(id) === t.id && id !== c.world.room(t.x, t.y, 0).actor?.id).length >= 1)!;
       game.player.pos = [T.x, T.y, 0];
       let n = 0;
-      for (let i = 0; i < 12; i++) if (game.command(word).lines.some((l) => /set out to find you|set off to find you|leaves what they are doing|starts out on the road/.test(String(l.s)))) n++;
+      // (every way of saying someone sets out ends "It is ... on foot" or "It is ... away", the content round's wordings too)
+      for (let i = 0; i < 12; i++) if (game.command(word).lines.some((l) => /set out to find you|set off to find you|leaves what they are doing|starts out on the road|It is .+ (on foot|away)\./.test(String(l.s)))) n++;
       return n;
     };
     const tapped = calls('wait');
