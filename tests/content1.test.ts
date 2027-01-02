@@ -3,7 +3,7 @@
  * (within two rooms, a 5,000-turn run met about ten travellers to sixty-two beasts), and after a beast the next stop is a
  * traveller when one comes, so the two take turns. Step 2: expeditions go first to a town of a genre not yet met.
  * Step 3: a want's turning point and crisis are drawn from ten each, with setups and endings for every kind of want.
- * Step 4: twelve kinds of tie between the cast, each with ten scenes.
+ * Step 4: twelve kinds of tie between the cast, each with ten scenes. Step 5: forty cases to judge.
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
@@ -17,7 +17,7 @@ import { DECKS, TIE_KINDS_51 } from '../systems/decks.js';
 import { tieKinds, tieVariant, TIES_V } from '../systems/quests.js';
 import { arcVariant, ARC_MORE_V, KINDS } from '../systems/cast.js';
 import { coreRegistry } from './lib/helpers.js';
-import { HOME_COURT_V } from '../systems/destiny.js';
+import { CASES_51, CASES_V, HOME_COURT_V } from '../systems/destiny.js';
 import { HELD_WAY_V, TRIP_LOOP_V } from '../engine/next.js';
 import { OWN_WORDS_V } from '../engine/curator.js';
 
@@ -147,5 +147,14 @@ describe('content round, step 4: ties between the cast, about forty times over',
     expect(tieKinds(c)).toEqual(TIE_KINDS_51);
     const old = newGame('ties-old', { startInTown: true, fixedVersion: 50 });
     expect(tieKinds(ctxOf(old.game))).toEqual(['rival', 'debt', 'envy']);
+  });
+});
+
+describe('content round, step 5: judging cases, about ten times over', () => {
+  it('forty cases, each with a verdict of its own for either side', () => {
+    const R = coreRegistry();
+    expect(CASES_V).toBe(51);
+    expect(CASES_51).toBe(40);
+    for (let n = 0; n < CASES_51; n++) for (const id of ['judge.case.' + n, 'judge.case.' + n + '.for.a', 'judge.case.' + n + '.for.b']) expect(!!R.get('phrases', id), id).toBe(true);
   });
 });

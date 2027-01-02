@@ -1,0 +1,705 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "judge2-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "The content round, step 5: forty quarrels to judge, and a verdict of its own for either side of each.",
+ "entries": [
+  {
+   "id": "judge.case.4",
+   "options": [
+    "{a} and {b} share the well between their doors. {a} wants a lid kept on it, and {b} says a lid only rots and makes the water taste of wood."
+   ]
+  },
+  {
+   "id": "judge.case.5",
+   "options": [
+    "A saw {b} borrowed came back with a bent blade. {b} says it was bent already, and {a} says it was straight as a reed when it went."
+   ]
+  },
+  {
+   "id": "judge.case.6",
+   "options": [
+    "{a} set a hot pot to cool on {b}'s windowsill, and it fell and broke. {b} says nobody asked to use the sill, and {a} says it only fell because {b} slammed the shutter."
+   ]
+  },
+  {
+   "id": "judge.case.7",
+   "options": [
+    "Every market day {a} sets up at the corner by the fountain, and has for years. This morning {b} got there first, and says the first to come is the first served."
+   ]
+  },
+  {
+   "id": "judge.case.8",
+   "options": [
+    "Both {a} and {b} sing a song at the inn about the old mill, and each says they made it. {b} sang it first in public, but {a} says they taught it to {b} over a fire last winter."
+   ]
+  },
+  {
+   "id": "judge.case.9",
+   "options": [
+    "The honey cakes {b} sells are made from a recipe of {a}'s grandmother's, or so {a} says, copied without asking. {b} says honey, flour and eggs belong to everyone."
+   ]
+  },
+  {
+   "id": "judge.case.10",
+   "options": [
+    "{b} worked a whole season as {a}'s apprentice and now asks for a season's wages. {a} says an apprentice works for the learning, and the learning was given in full."
+   ]
+  },
+  {
+   "id": "judge.case.11",
+   "options": [
+    "The ringing of {b}'s anvil goes on late into the evening, and {a}, next door, cannot sleep for it. {b} says a smith works when the work is there, and the forge was there first."
+   ]
+  },
+  {
+   "id": "judge.case.12",
+   "options": [
+    "Cousins {a} and {b} both want the brass lamp their late aunt left. {a} sat with the aunt through the last winter, and {b} says the lamp was promised to them years ago, in front of witnesses."
+   ]
+  },
+  {
+   "id": "judge.case.13",
+   "options": [
+    "{b} promised to help {a} bring in the hay, then went to a wedding instead. The wedding came up after the promise, {b} says, but {a} lost half the hay to rain."
+   ]
+  },
+  {
+   "id": "judge.case.14",
+   "options": [
+    "Last autumn {a} and {b} bet a jug of cider on whether the river would freeze by midwinter. It froze along one bank only, and each says that means they won."
+   ]
+  },
+  {
+   "id": "judge.case.15",
+   "options": [
+    "Since {a}'s dog chased {b}'s hens round the yard, the hens have not laid an egg. {a} says hens stop laying in the cold every year, dog or no dog."
+   ]
+  },
+  {
+   "id": "judge.case.16",
+   "options": [
+    "A pear tree grows on {a}'s side of the wall, but its best branch hangs over {b}'s yard. {b} says fruit that falls on their ground is theirs, and {a} says the tree is {a}'s, every pear of it."
+   ]
+  },
+  {
+   "id": "judge.case.17",
+   "options": [
+    "Water off {a}'s roof runs straight into {b}'s cellar when it rains. The roof has shed water that way for fifty years, {a} says, but {b} says the cellar never flooded until {a} raised the eaves."
+   ]
+  },
+  {
+   "id": "judge.case.18",
+   "options": [
+    "Was the mule lame before the fair, or after? {b} hired it from {a} for the trip and brought it back limping, and says it was already favouring that leg."
+   ]
+  },
+  {
+   "id": "judge.case.19",
+   "options": [
+    "Three coins for a winter of firewood is what {a} asks of {b}. {b} says half the wood was wet and would not burn, and three coins is the price of good dry wood."
+   ]
+  },
+  {
+   "id": "judge.case.20",
+   "options": [
+    "{b} cut back the hedge between their gardens to let in the light. {a} says it was the finest hedge on the street and half of it was {a}'s, and {b} says nobody else would ever trim it."
+   ]
+  },
+  {
+   "id": "judge.case.21",
+   "options": [
+    "A grey cat sleeps at {a}'s hearth by night and eats at {b}'s door by day. Now {b} is moving to the next street and wants to take the cat along, and {a} will not hear of it."
+   ]
+  },
+  {
+   "id": "judge.case.22",
+   "options": [
+    "One ditch waters both their gardens. During the dry week {a} dammed it to save the beans, and {b}'s cabbages went thirsty below."
+   ]
+  },
+  {
+   "id": "judge.case.23",
+   "options": [
+    "{b} painted a sign for {a}'s shop, and {a} now refuses to pay the full price because the letters lean. Those leaning letters, {b} says, are exactly what {a} picked from the drawing."
+   ]
+  },
+  {
+   "id": "judge.case.24",
+   "options": [
+    "{b} found a silver button in the lane and sold it to the tinker. {a} says it came off {a}'s best coat and wants the price of it, and {b} says it lay there a week for anyone to claim."
+   ]
+  },
+  {
+   "id": "judge.case.25",
+   "options": [
+    "A blue mould has taken the cheeses {a} keeps in the cellar {a} and {b} share. {a} blames {b}'s cheeses for bringing it, and {b} blames {a} for leaving the door open."
+   ]
+  },
+  {
+   "id": "judge.case.26",
+   "options": [
+    "Since childhood {a} has fished from the flat rock below the bridge. This spring {b} started fishing there too, and says a rock in the river belongs to the river."
+   ]
+  },
+  {
+   "id": "judge.case.27",
+   "options": [
+    "The naming feast {b} threw went on into the small hours, and {a}'s baby was awake all night. {b} says a feast like that comes once in a life, and the whole street was asked."
+   ]
+  },
+  {
+   "id": "judge.case.28",
+   "options": [
+    "Together {a} and {b} bought a cart, and {b} has used it nearly every day since. {a} wants {b} to pay more of its upkeep, and {b} says they agreed to share everything evenly, once and for all."
+   ]
+  },
+  {
+   "id": "judge.case.29",
+   "options": [
+    "White wool went to {b}'s dye pot to come out blue, and it came out green. {b} says the dye was the same as ever and {a}'s wool was greasy, and {a} says the wool was washed twice."
+   ]
+  },
+  {
+   "id": "judge.case.30",
+   "options": [
+    "Right under {a}'s window, {b}'s rooster crows at the first grey of dawn. {b} says a rooster is a farm's clock, and {a} says the street is not a farm."
+   ]
+  },
+  {
+   "id": "judge.case.31",
+   "options": [
+    "At the harvest fair the judges gave the baking ribbon to {a}. {b} says {a} used bought butter, which the fair does not allow, and {a} says no such rule was ever written down."
+   ]
+  },
+  {
+   "id": "judge.case.32",
+   "options": [
+    "All winter {a} counted on the spring roofing work, saying {b} had promised it. {b} says it was only talk over a cup, and the job went to a cousin who asked properly."
+   ]
+  },
+  {
+   "id": "judge.case.33",
+   "options": [
+    "Beside the lane {b} keeps a dung heap for the garden. {a} says the smell comes in at every window, and {b} says the beans {a} buys every summer grow on it."
+   ]
+  },
+  {
+   "id": "judge.case.34",
+   "options": [
+    "A plank of the footbridge between their yards gave way under {a}'s foot. {b} was meant to replace it last year, {a} says, and {b} says the bridge is as much {a}'s as {b}'s."
+   ]
+  },
+  {
+   "id": "judge.case.35",
+   "options": [
+    "The geese {b} keeps strip every button they can reach off {a}'s washing line. {b} says washing hung at goose height is asking for trouble, and {a} says geese ought to be penned."
+   ]
+  },
+  {
+   "id": "judge.case.36",
+   "options": [
+    "At the end of the lane stands the bread oven {a} and {b} share. {a} sells bread and wants the first firing every morning, and {b} says a shared oven takes turns, baker or no baker."
+   ]
+  },
+  {
+   "id": "judge.case.37",
+   "options": [
+    "For a sack of apples, {b} got a basket from {a}, and it split on the first day. {b} wants a new basket, and {a} says half the apples were wormy, so a fair basket was a fair trade."
+   ]
+  },
+  {
+   "id": "judge.case.38",
+   "options": [
+    "Up on {b}'s land a spring rises and runs down past {a}'s door. {b} wants to pipe it to a trough for the cows, and {a} says the stream has filled the street's jugs since before either of them was born."
+   ]
+  },
+  {
+   "id": "judge.case.39",
+   "options": [
+    "Where {a}'s yard meets {b}'s stands an old oak. {a} wants it felled before it drops a limb on the house, and {b} says it is the oldest thing on the street and still sound."
+   ]
+  },
+  {
+   "id": "judge.case.0.for.a",
+   "options": [
+    "You rule that the fence was {a}'s to mend, so the beans are {a}'s loss. {b} keeps the goats in after that, and the street nods."
+   ]
+  },
+  {
+   "id": "judge.case.0.for.b",
+   "options": [
+    "You rule that goats are their keeper's to watch, and {b} owes {a} a basket of beans. {b} pays with a shrug, and {a} mends the fence anyway."
+   ]
+  },
+  {
+   "id": "judge.case.1.for.a",
+   "options": [
+    "You rule that a cart is too much to give away on a word, and it goes back to {a}. {b} is red in the face for a day, then borrows it properly the next week."
+   ]
+  },
+  {
+   "id": "judge.case.1.for.b",
+   "options": [
+    "You rule that a gift made before the whole street is a gift, and the cart stays with {b}. {a} takes it with a sigh, and the street agrees it was said plainly enough."
+   ]
+  },
+  {
+   "id": "judge.case.2.for.a",
+   "options": [
+    "You rule the strip is {a}'s, as the oldest neighbours remember it. {b} plants a row of beans along the line as a peace offering, and {a} waters them."
+   ]
+  },
+  {
+   "id": "judge.case.2.for.b",
+   "options": [
+    "You rule the strip is {b}'s, since {b} has tended it these last years. {a} grumbles over the wall for a week, and then the two share a pot of tea there."
+   ]
+  },
+  {
+   "id": "judge.case.3.for.a",
+   "options": [
+    "You rule that the grain was bad before it ever reached {a}, and {b} gives back the price. {b} checks every sack twice after that, and the street trusts the store again."
+   ]
+  },
+  {
+   "id": "judge.case.3.for.b",
+   "options": [
+    "You rule that grain kept damp spoils in anyone's barn, and the loss is {a}'s. {a} builds a dry loft that autumn, and buys from {b} as before."
+   ]
+  },
+  {
+   "id": "judge.case.4.for.a",
+   "options": [
+    "You rule that the well gets a lid, and that {a} makes it. {b} grumbles about the taste for a week, then forgets, and the street is glad of clean water."
+   ]
+  },
+  {
+   "id": "judge.case.4.for.b",
+   "options": [
+    "You rule that the well stays open, as it always has been. {a} takes to covering their own bucket instead, and the neighbours say that was the sensible end of it."
+   ]
+  },
+  {
+   "id": "judge.case.5.for.a",
+   "options": [
+    "You rule that {b} pays for a new blade. {b} hands over the coin with a sigh, and {a} lends them a hammer the very next week."
+   ]
+  },
+  {
+   "id": "judge.case.5.for.b",
+   "options": [
+    "You rule that nobody can say when the blade was bent, so the saw is {a}'s to mend. {a} takes it badly at first, but the two are chatting at the smithy by evening."
+   ]
+  },
+  {
+   "id": "judge.case.6.for.a",
+   "options": [
+    "You rule that the shutter broke the pot, so {b} owes {a} a new one. {b} goes to the potter that afternoon, and the street teases them about shutters for a month."
+   ]
+  },
+  {
+   "id": "judge.case.6.for.b",
+   "options": [
+    "You rule that a pot left on another's sill is left at its owner's risk. {a} agrees with a rueful laugh, and finds a sill of their own to cool things on."
+   ]
+  },
+  {
+   "id": "judge.case.7.for.a",
+   "options": [
+    "You rule that years of custom give {a} the corner. {b} moves down the row, and to everyone's surprise sells more there, away from the fountain's splash."
+   ]
+  },
+  {
+   "id": "judge.case.7.for.b",
+   "options": [
+    "You rule that the corner belongs to whoever is there first. {a} is up before the birds the next market day, and the two race for it cheerfully ever after."
+   ]
+  },
+  {
+   "id": "judge.case.8.for.a",
+   "options": [
+    "You rule that the song is {a}'s, and {b} must say so before singing it. {b} does, with good grace, and the inn cheers them both."
+   ]
+  },
+  {
+   "id": "judge.case.8.for.b",
+   "options": [
+    "You rule that a song belongs to whoever gives it to the town, and {b} did. {a} sulks for a night, then writes a second verse, and the inn asks for both."
+   ]
+  },
+  {
+   "id": "judge.case.9.for.a",
+   "options": [
+    "You rule that {b} may keep baking them but must call them {a}'s grandmother's cakes. {b} agrees, and the cakes sell better for the story."
+   ]
+  },
+  {
+   "id": "judge.case.9.for.b",
+   "options": [
+    "You rule that no one owns honey and flour. {a} is stung for a day, then bakes a better batch, and the street enjoys the contest."
+   ]
+  },
+  {
+   "id": "judge.case.10.for.a",
+   "options": [
+    "You rule that the learning was the wage, as is the custom here. {b} nods slowly, and {a} gives them a good word to the next master."
+   ]
+  },
+  {
+   "id": "judge.case.10.for.b",
+   "options": [
+    "You rule that a season of hard work earns some coin besides the learning, and {a} pays half a season's wage. {a} grumbles, and {b} stays on another year."
+   ]
+  },
+  {
+   "id": "judge.case.11.for.a",
+   "options": [
+    "You rule that the hammer goes quiet at dark. {b} starts earlier in the mornings instead, and {a} brings round a loaf in thanks."
+   ]
+  },
+  {
+   "id": "judge.case.11.for.b",
+   "options": [
+    "You rule that the forge was there first and may ring as it always has. {a} stuffs wool in the shutters, and the two stay on nodding terms."
+   ]
+  },
+  {
+   "id": "judge.case.12.for.a",
+   "options": [
+    "You rule that the lamp goes to {a}, who kept their aunt company at the end. {b} takes it hard, but {a} lights it in the window on the aunt's name day and asks {b} round."
+   ]
+  },
+  {
+   "id": "judge.case.12.for.b",
+   "options": [
+    "You rule that a promise made before witnesses stands, and the lamp goes to {b}. {a} is quiet a while, then says the aunt would have liked it used, and {b} lends it back each winter."
+   ]
+  },
+  {
+   "id": "judge.case.13.for.a",
+   "options": [
+    "You rule that a promise is a promise, and {b} gives {a} two days' work to make it good. {b} turns up early both days, and the two are friends again by harvest."
+   ]
+  },
+  {
+   "id": "judge.case.13.for.b",
+   "options": [
+    "You rule that nobody could have foreseen the rain or the wedding, so nothing more is owed. {a} is sore about the hay, but {b} brings a share of the wedding cake round as a peace offering."
+   ]
+  },
+  {
+   "id": "judge.case.14.for.a",
+   "options": [
+    "You rule that ice at the bank is a frozen river, and {b} owes the cider. {b} pays up, and they drink it together at the inn."
+   ]
+  },
+  {
+   "id": "judge.case.14.for.b",
+   "options": [
+    "You rule that a river half open is not frozen, so the cider is {b}'s. {a} buys it with a laugh and asks for a rematch next winter."
+   ]
+  },
+  {
+   "id": "judge.case.15.for.a",
+   "options": [
+    "You rule that the cold stops hens laying, and the dog is not to blame. {b} is not pleased, but {a} keeps the dog well away from the coop all the same."
+   ]
+  },
+  {
+   "id": "judge.case.15.for.b",
+   "options": [
+    "You rule that {a} owes {b} a dozen eggs a week until the hens lay again. {a} pays in eggs from the market, and the dog is kept indoors."
+   ]
+  },
+  {
+   "id": "judge.case.16.for.a",
+   "options": [
+    "You rule that the pears are {a}'s wherever they fall, and {b} must let {a} in to gather them. {b} opens the gate, and {a} leaves a basket on the step each time."
+   ]
+  },
+  {
+   "id": "judge.case.16.for.b",
+   "options": [
+    "You rule that what drops into {b}'s yard is {b}'s to keep. {a} picks early from then on, and the street gets pear tarts from both houses."
+   ]
+  },
+  {
+   "id": "judge.case.17.for.a",
+   "options": [
+    "You rule that the roof has the right of long custom, and {b} must dig a drain. {b} digs it, muttering, and {a} comes along with a spade to help finish."
+   ]
+  },
+  {
+   "id": "judge.case.17.for.b",
+   "options": [
+    "You rule that the new eaves made the trouble, so {a} puts up a gutter. {a} hires the roofer that week, and {b}'s cellar stays dry all spring."
+   ]
+  },
+  {
+   "id": "judge.case.18.for.a",
+   "options": [
+    "You rule that the mule went out sound and came back lame, so {b} pays for its rest and care. {b} pays, and visits it with apples until it walks well again."
+   ]
+  },
+  {
+   "id": "judge.case.18.for.b",
+   "options": [
+    "You rule that a limp that bad starts long before one trip, and {b} owes nothing more than the hire. {a} calls in the farrier, and the street agrees the mule looks old."
+   ]
+  },
+  {
+   "id": "judge.case.19.for.a",
+   "options": [
+    "You rule that wood is sold by the load, wet or dry, and {b} pays the three coins. {b} does, and stacks next year's pile under a roof."
+   ]
+  },
+  {
+   "id": "judge.case.19.for.b",
+   "options": [
+    "You rule that wet wood is worth half, and {b} pays half. {a} takes it with a frown, and sells drier wood to everyone the winter after."
+   ]
+  },
+  {
+   "id": "judge.case.20.for.a",
+   "options": [
+    "You rule that half the hedge was {a}'s to keep as it was, and {b} owes {a} young plants to fill the gap. {b} brings them round, and the two plant them side by side."
+   ]
+  },
+  {
+   "id": "judge.case.20.for.b",
+   "options": [
+    "You rule that a hedge nobody trims is fair to cut, and {b} did the work for both. {a} admits the garden is brighter, and the two share the cuttings for kindling."
+   ]
+  },
+  {
+   "id": "judge.case.21.for.a",
+   "options": [
+    "You rule that a cat is where it sleeps, and it stays with {a}. {b} is sad to go without it, but the cat visits the new street most afternoons anyway."
+   ]
+  },
+  {
+   "id": "judge.case.21.for.b",
+   "options": [
+    "You rule that a cat is whoever feeds it, and it goes with {b}. {a} sighs, then notices the cat back on the hearth two nights later, and everyone laughs."
+   ]
+  },
+  {
+   "id": "judge.case.22.for.a",
+   "options": [
+    "You rule that in a dry week each garden may hold the water for a day in turn, and {a} took only a fair share. {b} takes the next turn, and the ditch runs evenly after that."
+   ]
+  },
+  {
+   "id": "judge.case.22.for.b",
+   "options": [
+    "You rule that a shared ditch is never dammed by one side, and {a} owes {b} a cart of cabbages. {a} pays with good grace, and the two fix a sluice that both can work."
+   ]
+  },
+  {
+   "id": "judge.case.23.for.a",
+   "options": [
+    "You rule that a sign should be read easily, and {a} pays only half until {b} straightens it. {b} repaints it, grumbling, and the shop does well under it."
+   ]
+  },
+  {
+   "id": "judge.case.23.for.b",
+   "options": [
+    "You rule that {a} chose the drawing and must pay for what was drawn. {a} hands over the coin, and by summer the whole street says the leaning letters are charming."
+   ]
+  },
+  {
+   "id": "judge.case.24.for.a",
+   "options": [
+    "You rule that a thing lost is still its owner's, and {b} gives {a} what the tinker paid. {b} does, and {a} buys them a cup at the inn with part of it."
+   ]
+  },
+  {
+   "id": "judge.case.24.for.b",
+   "options": [
+    "You rule that a week in the lane is long enough to count as given up. {a} is vexed, but sews the other buttons on tighter, and {b} helps find a match."
+   ]
+  },
+  {
+   "id": "judge.case.25.for.a",
+   "options": [
+    "You rule that the mould came with {b}'s cheese, and {b} gives {a} a fresh wheel. {b} sets their cheeses on a far shelf, and both do well after."
+   ]
+  },
+  {
+   "id": "judge.case.25.for.b",
+   "options": [
+    "You rule that an open door lets in the mould, and the loss is {a}'s. {a} puts a latch on the cellar door, and {b} brings a slice of their best as a kindness."
+   ]
+  },
+  {
+   "id": "judge.case.26.for.a",
+   "options": [
+    "You rule that the rock is {a}'s by long habit, at least at dawn and dusk. {b} fishes there at midday, and the two swap tips about the pike."
+   ]
+  },
+  {
+   "id": "judge.case.26.for.b",
+   "options": [
+    "You rule that the river is open to all, rock and all. {a} sulks a morning, then the two fish side by side and find they like the company."
+   ]
+  },
+  {
+   "id": "judge.case.27.for.a",
+   "options": [
+    "You rule that even a feast must quiet down by midnight. {b} takes it with a rueful smile, and brings {a} a basket of the leftover sweets."
+   ]
+  },
+  {
+   "id": "judge.case.27.for.b",
+   "options": [
+    "You rule that a naming feast the whole street was asked to is worth a lost night. {a} is tired but fair about it, and {b} offers to mind the baby for an afternoon."
+   ]
+  },
+  {
+   "id": "judge.case.28.for.a",
+   "options": [
+    "You rule that the one who uses it more should pay more, and {b} takes on two parts of the upkeep in three. {b} agrees, and {a} borrows it more often now."
+   ]
+  },
+  {
+   "id": "judge.case.28.for.b",
+   "options": [
+    "You rule that an even bargain is an even bargain, and the upkeep stays shared. {a} shrugs and starts using the cart more, and it has never been so well kept."
+   ]
+  },
+  {
+   "id": "judge.case.29.for.a",
+   "options": [
+    "You rule that a dyer answers for the colour, and {b} dyes another batch for nothing. {b} does, and this time the blue is so fine that {a} orders more."
+   ]
+  },
+  {
+   "id": "judge.case.29.for.b",
+   "options": [
+    "You rule that greasy wool takes dye strangely, and the green is nobody's fault but the wool's. {a} makes a green shawl of it, and half the street wants one."
+   ]
+  },
+  {
+   "id": "judge.case.30.for.a",
+   "options": [
+    "You rule that the coop moves to the far end of {b}'s yard. {b} moves it, grumbling, and {a} admits to missing the crowing a little."
+   ]
+  },
+  {
+   "id": "judge.case.30.for.b",
+   "options": [
+    "You rule that a rooster in a town of farmers is fair, and the coop stays. {a} hangs a thick curtain, and in time calls the rooster the best alarm in town."
+   ]
+  },
+  {
+   "id": "judge.case.31.for.a",
+   "options": [
+    "You rule that an unwritten rule cannot take away a ribbon, and {a} keeps it. {b} sighs, then asks the fair to write its rules down for next year."
+   ]
+  },
+  {
+   "id": "judge.case.31.for.b",
+   "options": [
+    "You rule that every baker here knows the butter must be churned at home, written or not, and the ribbon goes to {b}. {a} hands it over, and churns their own butter the next autumn."
+   ]
+  },
+  {
+   "id": "judge.case.32.for.a",
+   "options": [
+    "You rule that a promise over a cup is still a promise, and {b} gives {a} the next job that comes. {b} keeps to it, and {a} does the work well."
+   ]
+  },
+  {
+   "id": "judge.case.32.for.b",
+   "options": [
+    "You rule that talk over a cup is not a bargain, and the cousin keeps the job. {a} is let down, but learns to ask plainly, and {b} puts in a good word elsewhere."
+   ]
+  },
+  {
+   "id": "judge.case.33.for.a",
+   "options": [
+    "You rule that the heap moves behind the shed, away from the lane. {b} shifts it over a week, and {a} buys beans from {b} as before."
+   ]
+  },
+  {
+   "id": "judge.case.33.for.b",
+   "options": [
+    "You rule that a garden needs its heap, and it stays where it is. {a} grumbles, and then is seen carrying a bucket of it home for the window boxes."
+   ]
+  },
+  {
+   "id": "judge.case.34.for.a",
+   "options": [
+    "You rule that a job promised is a job owed, and {b} replaces the plank. {b} does it that week, and puts in two new ones to be safe."
+   ]
+  },
+  {
+   "id": "judge.case.34.for.b",
+   "options": [
+    "You rule that a shared bridge is shared work, and the two mend it together. They grumble through the first hour and are laughing by the last nail."
+   ]
+  },
+  {
+   "id": "judge.case.35.for.a",
+   "options": [
+    "You rule that geese are their keeper's to pen, and {b} builds a run. {b} does, and gives {a} a jar of goose fat for the buttons lost."
+   ]
+  },
+  {
+   "id": "judge.case.35.for.b",
+   "options": [
+    "You rule that a line hung low beside free geese is {a}'s to raise. {a} raises it a hand's width, and the geese go back to pestering the cat."
+   ]
+  },
+  {
+   "id": "judge.case.36.for.a",
+   "options": [
+    "You rule that the one who bakes for the whole street gets the first firing. {b} bakes later in the morning, and {a} saves them the warmest loaf."
+   ]
+  },
+  {
+   "id": "judge.case.36.for.b",
+   "options": [
+    "You rule that a shared oven takes turns, day by day. {a} grumbles about the early customers, and then finds the days off a blessing."
+   ]
+  },
+  {
+   "id": "judge.case.37.for.a",
+   "options": [
+    "You rule that wormy apples and a weak basket cancel out, and the trade stands. {b} laughs, and both promise to look closer next time."
+   ]
+  },
+  {
+   "id": "judge.case.37.for.b",
+   "options": [
+    "You rule that a basket should last longer than a day, and {a} weaves {b} a new one. {a} does, and it is so good that {b} brings a sack of the best apples in thanks."
+   ]
+  },
+  {
+   "id": "judge.case.38.for.a",
+   "options": [
+    "You rule that the stream keeps running as it always has, and the cows drink at its bank. {b} agrees, and the street thanks {a} at every jug."
+   ]
+  },
+  {
+   "id": "judge.case.38.for.b",
+   "options": [
+    "You rule that a spring on {b}'s land is {b}'s to use, so long as a share still runs down. {b} sets the pipe to take only half, and {a} admits the street barely notices."
+   ]
+  },
+  {
+   "id": "judge.case.39.for.a",
+   "options": [
+    "You rule that safety comes first, and the oak comes down, with {b} given the first logs. {b} is sad to see it go, and plants an acorn from it in the same spot."
+   ]
+  },
+  {
+   "id": "judge.case.39.for.b",
+   "options": [
+    "You rule that the oak stays, but its heaviest limb over {a}'s house is taken off. {a} is satisfied, and the two sit under what is left on summer evenings."
+   ]
+  }
+ ]
+}

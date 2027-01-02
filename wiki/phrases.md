@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 4108 entries. [All kinds](README.md).
+Kind `phrases`: 4224 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -85,6 +85,7 @@ Kind `phrases`: 4108 entries. [All kinds](README.md).
 | `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
 | `packs/text/inquiry-v48.json` | v48 | 23 | Version 48 (\#221): something a job asked you to look into, as a situation ({place} the place, {truth} what it is, {clue} what lies close up, {who} the one who asked, {ways} the ways in, {pay} money). |
 | `packs/text/journey-v47.json` | v47 | 10 | Version 47: travel as a journey (\#220, \#239). walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.choice: a creature ahead with no way round ({dir}). walk.skirted and walk.blocked were never used (deprecated: journeys no longer plan round what nobody has seen). walk.choice.both: with a way round, face it first. walk.choice.round: one that would likely win, going round first. walk.meet: someone with a need on the way ({who}). walk.find: a find worth taking ({it}). walk.sight: a sight not seen before ({it}). |
+| `packs/text/judge2-v51.json` | v51 | 116 | The content round, step 5: forty quarrels to judge, and a verdict of its own for either side of each. |
 | `packs/text/keyway-v50.json` | v50 | 3 | Version 50 (\#256): the key to a level's locked door lies past something you would likely lose to ({door} the door, {key} its key, {cmd} the way out). |
 | `packs/text/kin-v48.json` | v48 | 1 | Version 48 (\#265): kin found again at the old home greet the player as family. |
 | `packs/text/kin-v51.json` | v51 | 27 | Toward a 10 over 5,000 turns, item 5: the family as people. |
@@ -3605,9 +3606,125 @@ Kind `phrases`: 4108 entries. [All kinds](README.md).
 | [job.which](phrases.md#job-which) |  | v48 |
 | [judge.again](phrases.md#judge-again) |  | v47 |
 | [judge.case.0](phrases.md#judge-case-0) |  | v47 |
+| [judge.case.0.for.a](phrases.md#judge-case-0-for-a) |  | v51 |
+| [judge.case.0.for.b](phrases.md#judge-case-0-for-b) |  | v51 |
 | [judge.case.1](phrases.md#judge-case-1) |  | v47 |
+| [judge.case.1.for.a](phrases.md#judge-case-1-for-a) |  | v51 |
+| [judge.case.1.for.b](phrases.md#judge-case-1-for-b) |  | v51 |
+| [judge.case.10](phrases.md#judge-case-10) |  | v51 |
+| [judge.case.10.for.a](phrases.md#judge-case-10-for-a) |  | v51 |
+| [judge.case.10.for.b](phrases.md#judge-case-10-for-b) |  | v51 |
+| [judge.case.11](phrases.md#judge-case-11) |  | v51 |
+| [judge.case.11.for.a](phrases.md#judge-case-11-for-a) |  | v51 |
+| [judge.case.11.for.b](phrases.md#judge-case-11-for-b) |  | v51 |
+| [judge.case.12](phrases.md#judge-case-12) |  | v51 |
+| [judge.case.12.for.a](phrases.md#judge-case-12-for-a) |  | v51 |
+| [judge.case.12.for.b](phrases.md#judge-case-12-for-b) |  | v51 |
+| [judge.case.13](phrases.md#judge-case-13) |  | v51 |
+| [judge.case.13.for.a](phrases.md#judge-case-13-for-a) |  | v51 |
+| [judge.case.13.for.b](phrases.md#judge-case-13-for-b) |  | v51 |
+| [judge.case.14](phrases.md#judge-case-14) |  | v51 |
+| [judge.case.14.for.a](phrases.md#judge-case-14-for-a) |  | v51 |
+| [judge.case.14.for.b](phrases.md#judge-case-14-for-b) |  | v51 |
+| [judge.case.15](phrases.md#judge-case-15) |  | v51 |
+| [judge.case.15.for.a](phrases.md#judge-case-15-for-a) |  | v51 |
+| [judge.case.15.for.b](phrases.md#judge-case-15-for-b) |  | v51 |
+| [judge.case.16](phrases.md#judge-case-16) |  | v51 |
+| [judge.case.16.for.a](phrases.md#judge-case-16-for-a) |  | v51 |
+| [judge.case.16.for.b](phrases.md#judge-case-16-for-b) |  | v51 |
+| [judge.case.17](phrases.md#judge-case-17) |  | v51 |
+| [judge.case.17.for.a](phrases.md#judge-case-17-for-a) |  | v51 |
+| [judge.case.17.for.b](phrases.md#judge-case-17-for-b) |  | v51 |
+| [judge.case.18](phrases.md#judge-case-18) |  | v51 |
+| [judge.case.18.for.a](phrases.md#judge-case-18-for-a) |  | v51 |
+| [judge.case.18.for.b](phrases.md#judge-case-18-for-b) |  | v51 |
+| [judge.case.19](phrases.md#judge-case-19) |  | v51 |
+| [judge.case.19.for.a](phrases.md#judge-case-19-for-a) |  | v51 |
+| [judge.case.19.for.b](phrases.md#judge-case-19-for-b) |  | v51 |
 | [judge.case.2](phrases.md#judge-case-2) |  | v47 |
+| [judge.case.2.for.a](phrases.md#judge-case-2-for-a) |  | v51 |
+| [judge.case.2.for.b](phrases.md#judge-case-2-for-b) |  | v51 |
+| [judge.case.20](phrases.md#judge-case-20) |  | v51 |
+| [judge.case.20.for.a](phrases.md#judge-case-20-for-a) |  | v51 |
+| [judge.case.20.for.b](phrases.md#judge-case-20-for-b) |  | v51 |
+| [judge.case.21](phrases.md#judge-case-21) |  | v51 |
+| [judge.case.21.for.a](phrases.md#judge-case-21-for-a) |  | v51 |
+| [judge.case.21.for.b](phrases.md#judge-case-21-for-b) |  | v51 |
+| [judge.case.22](phrases.md#judge-case-22) |  | v51 |
+| [judge.case.22.for.a](phrases.md#judge-case-22-for-a) |  | v51 |
+| [judge.case.22.for.b](phrases.md#judge-case-22-for-b) |  | v51 |
+| [judge.case.23](phrases.md#judge-case-23) |  | v51 |
+| [judge.case.23.for.a](phrases.md#judge-case-23-for-a) |  | v51 |
+| [judge.case.23.for.b](phrases.md#judge-case-23-for-b) |  | v51 |
+| [judge.case.24](phrases.md#judge-case-24) |  | v51 |
+| [judge.case.24.for.a](phrases.md#judge-case-24-for-a) |  | v51 |
+| [judge.case.24.for.b](phrases.md#judge-case-24-for-b) |  | v51 |
+| [judge.case.25](phrases.md#judge-case-25) |  | v51 |
+| [judge.case.25.for.a](phrases.md#judge-case-25-for-a) |  | v51 |
+| [judge.case.25.for.b](phrases.md#judge-case-25-for-b) |  | v51 |
+| [judge.case.26](phrases.md#judge-case-26) |  | v51 |
+| [judge.case.26.for.a](phrases.md#judge-case-26-for-a) |  | v51 |
+| [judge.case.26.for.b](phrases.md#judge-case-26-for-b) |  | v51 |
+| [judge.case.27](phrases.md#judge-case-27) |  | v51 |
+| [judge.case.27.for.a](phrases.md#judge-case-27-for-a) |  | v51 |
+| [judge.case.27.for.b](phrases.md#judge-case-27-for-b) |  | v51 |
+| [judge.case.28](phrases.md#judge-case-28) |  | v51 |
+| [judge.case.28.for.a](phrases.md#judge-case-28-for-a) |  | v51 |
+| [judge.case.28.for.b](phrases.md#judge-case-28-for-b) |  | v51 |
+| [judge.case.29](phrases.md#judge-case-29) |  | v51 |
+| [judge.case.29.for.a](phrases.md#judge-case-29-for-a) |  | v51 |
+| [judge.case.29.for.b](phrases.md#judge-case-29-for-b) |  | v51 |
 | [judge.case.3](phrases.md#judge-case-3) |  | v47 |
+| [judge.case.3.for.a](phrases.md#judge-case-3-for-a) |  | v51 |
+| [judge.case.3.for.b](phrases.md#judge-case-3-for-b) |  | v51 |
+| [judge.case.30](phrases.md#judge-case-30) |  | v51 |
+| [judge.case.30.for.a](phrases.md#judge-case-30-for-a) |  | v51 |
+| [judge.case.30.for.b](phrases.md#judge-case-30-for-b) |  | v51 |
+| [judge.case.31](phrases.md#judge-case-31) |  | v51 |
+| [judge.case.31.for.a](phrases.md#judge-case-31-for-a) |  | v51 |
+| [judge.case.31.for.b](phrases.md#judge-case-31-for-b) |  | v51 |
+| [judge.case.32](phrases.md#judge-case-32) |  | v51 |
+| [judge.case.32.for.a](phrases.md#judge-case-32-for-a) |  | v51 |
+| [judge.case.32.for.b](phrases.md#judge-case-32-for-b) |  | v51 |
+| [judge.case.33](phrases.md#judge-case-33) |  | v51 |
+| [judge.case.33.for.a](phrases.md#judge-case-33-for-a) |  | v51 |
+| [judge.case.33.for.b](phrases.md#judge-case-33-for-b) |  | v51 |
+| [judge.case.34](phrases.md#judge-case-34) |  | v51 |
+| [judge.case.34.for.a](phrases.md#judge-case-34-for-a) |  | v51 |
+| [judge.case.34.for.b](phrases.md#judge-case-34-for-b) |  | v51 |
+| [judge.case.35](phrases.md#judge-case-35) |  | v51 |
+| [judge.case.35.for.a](phrases.md#judge-case-35-for-a) |  | v51 |
+| [judge.case.35.for.b](phrases.md#judge-case-35-for-b) |  | v51 |
+| [judge.case.36](phrases.md#judge-case-36) |  | v51 |
+| [judge.case.36.for.a](phrases.md#judge-case-36-for-a) |  | v51 |
+| [judge.case.36.for.b](phrases.md#judge-case-36-for-b) |  | v51 |
+| [judge.case.37](phrases.md#judge-case-37) |  | v51 |
+| [judge.case.37.for.a](phrases.md#judge-case-37-for-a) |  | v51 |
+| [judge.case.37.for.b](phrases.md#judge-case-37-for-b) |  | v51 |
+| [judge.case.38](phrases.md#judge-case-38) |  | v51 |
+| [judge.case.38.for.a](phrases.md#judge-case-38-for-a) |  | v51 |
+| [judge.case.38.for.b](phrases.md#judge-case-38-for-b) |  | v51 |
+| [judge.case.39](phrases.md#judge-case-39) |  | v51 |
+| [judge.case.39.for.a](phrases.md#judge-case-39-for-a) |  | v51 |
+| [judge.case.39.for.b](phrases.md#judge-case-39-for-b) |  | v51 |
+| [judge.case.4](phrases.md#judge-case-4) |  | v51 |
+| [judge.case.4.for.a](phrases.md#judge-case-4-for-a) |  | v51 |
+| [judge.case.4.for.b](phrases.md#judge-case-4-for-b) |  | v51 |
+| [judge.case.5](phrases.md#judge-case-5) |  | v51 |
+| [judge.case.5.for.a](phrases.md#judge-case-5-for-a) |  | v51 |
+| [judge.case.5.for.b](phrases.md#judge-case-5-for-b) |  | v51 |
+| [judge.case.6](phrases.md#judge-case-6) |  | v51 |
+| [judge.case.6.for.a](phrases.md#judge-case-6-for-a) |  | v51 |
+| [judge.case.6.for.b](phrases.md#judge-case-6-for-b) |  | v51 |
+| [judge.case.7](phrases.md#judge-case-7) |  | v51 |
+| [judge.case.7.for.a](phrases.md#judge-case-7-for-a) |  | v51 |
+| [judge.case.7.for.b](phrases.md#judge-case-7-for-b) |  | v51 |
+| [judge.case.8](phrases.md#judge-case-8) |  | v51 |
+| [judge.case.8.for.a](phrases.md#judge-case-8-for-a) |  | v51 |
+| [judge.case.8.for.b](phrases.md#judge-case-8-for-b) |  | v51 |
+| [judge.case.9](phrases.md#judge-case-9) |  | v51 |
+| [judge.case.9.for.a](phrases.md#judge-case-9-for-a) |  | v51 |
+| [judge.case.9.for.b](phrases.md#judge-case-9-for-b) |  | v51 |
 | [judge.done](phrases.md#judge-done) |  | v47 |
 | [judge.none](phrases.md#judge-none) |  | v47 |
 | [judge.offer](phrases.md#judge-offer) |  | v47 |
@@ -31703,6 +31820,22 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 
 - **options**: {a} says {b}'s goats got into the beans. {b} says the fence was {a}'s to mend.
 
+<a id="judge-case-0-for-a"></a>
+
+### judge.case.0.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the fence was {a}'s to mend, so the beans are {a}'s loss. {b} keeps the goats in after that, and the street nods.
+
+<a id="judge-case-0-for-b"></a>
+
+### judge.case.0.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that goats are their keeper's to watch, and {b} owes {a} a basket of beans. {b} pays with a shrug, and {a} mends the fence anyway.
+
 <a id="judge-case-1"></a>
 
 ### judge.case.1
@@ -31710,6 +31843,262 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 
 - **options**: {a} lent {b} a cart and wants it back. {b} says it was a gift, given in front of the whole street.
+
+<a id="judge-case-1-for-a"></a>
+
+### judge.case.1.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a cart is too much to give away on a word, and it goes back to {a}. {b} is red in the face for a day, then borrows it properly the next week.
+
+<a id="judge-case-1-for-b"></a>
+
+### judge.case.1.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a gift made before the whole street is a gift, and the cart stays with {b}. {a} takes it with a sigh, and the street agrees it was said plainly enough.
+
+<a id="judge-case-10"></a>
+
+### judge.case.10
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: {b} worked a whole season as {a}'s apprentice and now asks for a season's wages. {a} says an apprentice works for the learning, and the learning was given in full.
+
+<a id="judge-case-10-for-a"></a>
+
+### judge.case.10.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the learning was the wage, as is the custom here. {b} nods slowly, and {a} gives them a good word to the next master.
+
+<a id="judge-case-10-for-b"></a>
+
+### judge.case.10.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a season of hard work earns some coin besides the learning, and {a} pays half a season's wage. {a} grumbles, and {b} stays on another year.
+
+<a id="judge-case-11"></a>
+
+### judge.case.11
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: The ringing of {b}'s anvil goes on late into the evening, and {a}, next door, cannot sleep for it. {b} says a smith works when the work is there, and the forge was there first.
+
+<a id="judge-case-11-for-a"></a>
+
+### judge.case.11.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the hammer goes quiet at dark. {b} starts earlier in the mornings instead, and {a} brings round a loaf in thanks.
+
+<a id="judge-case-11-for-b"></a>
+
+### judge.case.11.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the forge was there first and may ring as it always has. {a} stuffs wool in the shutters, and the two stay on nodding terms.
+
+<a id="judge-case-12"></a>
+
+### judge.case.12
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: Cousins {a} and {b} both want the brass lamp their late aunt left. {a} sat with the aunt through the last winter, and {b} says the lamp was promised to them years ago, in front of witnesses.
+
+<a id="judge-case-12-for-a"></a>
+
+### judge.case.12.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the lamp goes to {a}, who kept their aunt company at the end. {b} takes it hard, but {a} lights it in the window on the aunt's name day and asks {b} round.
+
+<a id="judge-case-12-for-b"></a>
+
+### judge.case.12.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a promise made before witnesses stands, and the lamp goes to {b}. {a} is quiet a while, then says the aunt would have liked it used, and {b} lends it back each winter.
+
+<a id="judge-case-13"></a>
+
+### judge.case.13
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: {b} promised to help {a} bring in the hay, then went to a wedding instead. The wedding came up after the promise, {b} says, but {a} lost half the hay to rain.
+
+<a id="judge-case-13-for-a"></a>
+
+### judge.case.13.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a promise is a promise, and {b} gives {a} two days' work to make it good. {b} turns up early both days, and the two are friends again by harvest.
+
+<a id="judge-case-13-for-b"></a>
+
+### judge.case.13.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that nobody could have foreseen the rain or the wedding, so nothing more is owed. {a} is sore about the hay, but {b} brings a share of the wedding cake round as a peace offering.
+
+<a id="judge-case-14"></a>
+
+### judge.case.14
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: Last autumn {a} and {b} bet a jug of cider on whether the river would freeze by midwinter. It froze along one bank only, and each says that means they won.
+
+<a id="judge-case-14-for-a"></a>
+
+### judge.case.14.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that ice at the bank is a frozen river, and {b} owes the cider. {b} pays up, and they drink it together at the inn.
+
+<a id="judge-case-14-for-b"></a>
+
+### judge.case.14.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a river half open is not frozen, so the cider is {b}'s. {a} buys it with a laugh and asks for a rematch next winter.
+
+<a id="judge-case-15"></a>
+
+### judge.case.15
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: Since {a}'s dog chased {b}'s hens round the yard, the hens have not laid an egg. {a} says hens stop laying in the cold every year, dog or no dog.
+
+<a id="judge-case-15-for-a"></a>
+
+### judge.case.15.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the cold stops hens laying, and the dog is not to blame. {b} is not pleased, but {a} keeps the dog well away from the coop all the same.
+
+<a id="judge-case-15-for-b"></a>
+
+### judge.case.15.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that {a} owes {b} a dozen eggs a week until the hens lay again. {a} pays in eggs from the market, and the dog is kept indoors.
+
+<a id="judge-case-16"></a>
+
+### judge.case.16
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: A pear tree grows on {a}'s side of the wall, but its best branch hangs over {b}'s yard. {b} says fruit that falls on their ground is theirs, and {a} says the tree is {a}'s, every pear of it.
+
+<a id="judge-case-16-for-a"></a>
+
+### judge.case.16.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the pears are {a}'s wherever they fall, and {b} must let {a} in to gather them. {b} opens the gate, and {a} leaves a basket on the step each time.
+
+<a id="judge-case-16-for-b"></a>
+
+### judge.case.16.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that what drops into {b}'s yard is {b}'s to keep. {a} picks early from then on, and the street gets pear tarts from both houses.
+
+<a id="judge-case-17"></a>
+
+### judge.case.17
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: Water off {a}'s roof runs straight into {b}'s cellar when it rains. The roof has shed water that way for fifty years, {a} says, but {b} says the cellar never flooded until {a} raised the eaves.
+
+<a id="judge-case-17-for-a"></a>
+
+### judge.case.17.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the roof has the right of long custom, and {b} must dig a drain. {b} digs it, muttering, and {a} comes along with a spade to help finish.
+
+<a id="judge-case-17-for-b"></a>
+
+### judge.case.17.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the new eaves made the trouble, so {a} puts up a gutter. {a} hires the roofer that week, and {b}'s cellar stays dry all spring.
+
+<a id="judge-case-18"></a>
+
+### judge.case.18
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: Was the mule lame before the fair, or after? {b} hired it from {a} for the trip and brought it back limping, and says it was already favouring that leg.
+
+<a id="judge-case-18-for-a"></a>
+
+### judge.case.18.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the mule went out sound and came back lame, so {b} pays for its rest and care. {b} pays, and visits it with apples until it walks well again.
+
+<a id="judge-case-18-for-b"></a>
+
+### judge.case.18.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a limp that bad starts long before one trip, and {b} owes nothing more than the hire. {a} calls in the farrier, and the street agrees the mule looks old.
+
+<a id="judge-case-19"></a>
+
+### judge.case.19
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: Three coins for a winter of firewood is what {a} asks of {b}. {b} says half the wood was wet and would not burn, and three coins is the price of good dry wood.
+
+<a id="judge-case-19-for-a"></a>
+
+### judge.case.19.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that wood is sold by the load, wet or dry, and {b} pays the three coins. {b} does, and stacks next year's pile under a roof.
+
+<a id="judge-case-19-for-b"></a>
+
+### judge.case.19.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that wet wood is worth half, and {b} pays half. {a} takes it with a frown, and sells drier wood to everyone the winter after.
 
 <a id="judge-case-2"></a>
 
@@ -31719,6 +32108,262 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 
 - **options**: {a} and {b} both claim the same strip of ground behind their houses, and neither will give an inch.
 
+<a id="judge-case-2-for-a"></a>
+
+### judge.case.2.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule the strip is {a}'s, as the oldest neighbours remember it. {b} plants a row of beans along the line as a peace offering, and {a} waters them.
+
+<a id="judge-case-2-for-b"></a>
+
+### judge.case.2.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule the strip is {b}'s, since {b} has tended it these last years. {a} grumbles over the wall for a week, and then the two share a pot of tea there.
+
+<a id="judge-case-20"></a>
+
+### judge.case.20
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: {b} cut back the hedge between their gardens to let in the light. {a} says it was the finest hedge on the street and half of it was {a}'s, and {b} says nobody else would ever trim it.
+
+<a id="judge-case-20-for-a"></a>
+
+### judge.case.20.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that half the hedge was {a}'s to keep as it was, and {b} owes {a} young plants to fill the gap. {b} brings them round, and the two plant them side by side.
+
+<a id="judge-case-20-for-b"></a>
+
+### judge.case.20.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a hedge nobody trims is fair to cut, and {b} did the work for both. {a} admits the garden is brighter, and the two share the cuttings for kindling.
+
+<a id="judge-case-21"></a>
+
+### judge.case.21
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: A grey cat sleeps at {a}'s hearth by night and eats at {b}'s door by day. Now {b} is moving to the next street and wants to take the cat along, and {a} will not hear of it.
+
+<a id="judge-case-21-for-a"></a>
+
+### judge.case.21.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a cat is where it sleeps, and it stays with {a}. {b} is sad to go without it, but the cat visits the new street most afternoons anyway.
+
+<a id="judge-case-21-for-b"></a>
+
+### judge.case.21.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a cat is whoever feeds it, and it goes with {b}. {a} sighs, then notices the cat back on the hearth two nights later, and everyone laughs.
+
+<a id="judge-case-22"></a>
+
+### judge.case.22
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: One ditch waters both their gardens. During the dry week {a} dammed it to save the beans, and {b}'s cabbages went thirsty below.
+
+<a id="judge-case-22-for-a"></a>
+
+### judge.case.22.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that in a dry week each garden may hold the water for a day in turn, and {a} took only a fair share. {b} takes the next turn, and the ditch runs evenly after that.
+
+<a id="judge-case-22-for-b"></a>
+
+### judge.case.22.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a shared ditch is never dammed by one side, and {a} owes {b} a cart of cabbages. {a} pays with good grace, and the two fix a sluice that both can work.
+
+<a id="judge-case-23"></a>
+
+### judge.case.23
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: {b} painted a sign for {a}'s shop, and {a} now refuses to pay the full price because the letters lean. Those leaning letters, {b} says, are exactly what {a} picked from the drawing.
+
+<a id="judge-case-23-for-a"></a>
+
+### judge.case.23.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a sign should be read easily, and {a} pays only half until {b} straightens it. {b} repaints it, grumbling, and the shop does well under it.
+
+<a id="judge-case-23-for-b"></a>
+
+### judge.case.23.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that {a} chose the drawing and must pay for what was drawn. {a} hands over the coin, and by summer the whole street says the leaning letters are charming.
+
+<a id="judge-case-24"></a>
+
+### judge.case.24
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: {b} found a silver button in the lane and sold it to the tinker. {a} says it came off {a}'s best coat and wants the price of it, and {b} says it lay there a week for anyone to claim.
+
+<a id="judge-case-24-for-a"></a>
+
+### judge.case.24.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a thing lost is still its owner's, and {b} gives {a} what the tinker paid. {b} does, and {a} buys them a cup at the inn with part of it.
+
+<a id="judge-case-24-for-b"></a>
+
+### judge.case.24.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a week in the lane is long enough to count as given up. {a} is vexed, but sews the other buttons on tighter, and {b} helps find a match.
+
+<a id="judge-case-25"></a>
+
+### judge.case.25
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: A blue mould has taken the cheeses {a} keeps in the cellar {a} and {b} share. {a} blames {b}'s cheeses for bringing it, and {b} blames {a} for leaving the door open.
+
+<a id="judge-case-25-for-a"></a>
+
+### judge.case.25.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the mould came with {b}'s cheese, and {b} gives {a} a fresh wheel. {b} sets their cheeses on a far shelf, and both do well after.
+
+<a id="judge-case-25-for-b"></a>
+
+### judge.case.25.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that an open door lets in the mould, and the loss is {a}'s. {a} puts a latch on the cellar door, and {b} brings a slice of their best as a kindness.
+
+<a id="judge-case-26"></a>
+
+### judge.case.26
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: Since childhood {a} has fished from the flat rock below the bridge. This spring {b} started fishing there too, and says a rock in the river belongs to the river.
+
+<a id="judge-case-26-for-a"></a>
+
+### judge.case.26.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the rock is {a}'s by long habit, at least at dawn and dusk. {b} fishes there at midday, and the two swap tips about the pike.
+
+<a id="judge-case-26-for-b"></a>
+
+### judge.case.26.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the river is open to all, rock and all. {a} sulks a morning, then the two fish side by side and find they like the company.
+
+<a id="judge-case-27"></a>
+
+### judge.case.27
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: The naming feast {b} threw went on into the small hours, and {a}'s baby was awake all night. {b} says a feast like that comes once in a life, and the whole street was asked.
+
+<a id="judge-case-27-for-a"></a>
+
+### judge.case.27.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that even a feast must quiet down by midnight. {b} takes it with a rueful smile, and brings {a} a basket of the leftover sweets.
+
+<a id="judge-case-27-for-b"></a>
+
+### judge.case.27.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a naming feast the whole street was asked to is worth a lost night. {a} is tired but fair about it, and {b} offers to mind the baby for an afternoon.
+
+<a id="judge-case-28"></a>
+
+### judge.case.28
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: Together {a} and {b} bought a cart, and {b} has used it nearly every day since. {a} wants {b} to pay more of its upkeep, and {b} says they agreed to share everything evenly, once and for all.
+
+<a id="judge-case-28-for-a"></a>
+
+### judge.case.28.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the one who uses it more should pay more, and {b} takes on two parts of the upkeep in three. {b} agrees, and {a} borrows it more often now.
+
+<a id="judge-case-28-for-b"></a>
+
+### judge.case.28.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that an even bargain is an even bargain, and the upkeep stays shared. {a} shrugs and starts using the cart more, and it has never been so well kept.
+
+<a id="judge-case-29"></a>
+
+### judge.case.29
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: White wool went to {b}'s dye pot to come out blue, and it came out green. {b} says the dye was the same as ever and {a}'s wool was greasy, and {a} says the wool was washed twice.
+
+<a id="judge-case-29-for-a"></a>
+
+### judge.case.29.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a dyer answers for the colour, and {b} dyes another batch for nothing. {b} does, and this time the blue is so fine that {a} orders more.
+
+<a id="judge-case-29-for-b"></a>
+
+### judge.case.29.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that greasy wool takes dye strangely, and the green is nobody's fault but the wool's. {a} makes a green shawl of it, and half the street wants one.
+
 <a id="judge-case-3"></a>
 
 ### judge.case.3
@@ -31726,6 +32371,406 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 
 - **options**: {a} says {b} sold them bad grain. {b} says it was good when it left the store, and {a} kept it damp.
+
+<a id="judge-case-3-for-a"></a>
+
+### judge.case.3.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the grain was bad before it ever reached {a}, and {b} gives back the price. {b} checks every sack twice after that, and the street trusts the store again.
+
+<a id="judge-case-3-for-b"></a>
+
+### judge.case.3.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that grain kept damp spoils in anyone's barn, and the loss is {a}'s. {a} builds a dry loft that autumn, and buys from {b} as before.
+
+<a id="judge-case-30"></a>
+
+### judge.case.30
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: Right under {a}'s window, {b}'s rooster crows at the first grey of dawn. {b} says a rooster is a farm's clock, and {a} says the street is not a farm.
+
+<a id="judge-case-30-for-a"></a>
+
+### judge.case.30.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the coop moves to the far end of {b}'s yard. {b} moves it, grumbling, and {a} admits to missing the crowing a little.
+
+<a id="judge-case-30-for-b"></a>
+
+### judge.case.30.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a rooster in a town of farmers is fair, and the coop stays. {a} hangs a thick curtain, and in time calls the rooster the best alarm in town.
+
+<a id="judge-case-31"></a>
+
+### judge.case.31
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: At the harvest fair the judges gave the baking ribbon to {a}. {b} says {a} used bought butter, which the fair does not allow, and {a} says no such rule was ever written down.
+
+<a id="judge-case-31-for-a"></a>
+
+### judge.case.31.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that an unwritten rule cannot take away a ribbon, and {a} keeps it. {b} sighs, then asks the fair to write its rules down for next year.
+
+<a id="judge-case-31-for-b"></a>
+
+### judge.case.31.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that every baker here knows the butter must be churned at home, written or not, and the ribbon goes to {b}. {a} hands it over, and churns their own butter the next autumn.
+
+<a id="judge-case-32"></a>
+
+### judge.case.32
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: All winter {a} counted on the spring roofing work, saying {b} had promised it. {b} says it was only talk over a cup, and the job went to a cousin who asked properly.
+
+<a id="judge-case-32-for-a"></a>
+
+### judge.case.32.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a promise over a cup is still a promise, and {b} gives {a} the next job that comes. {b} keeps to it, and {a} does the work well.
+
+<a id="judge-case-32-for-b"></a>
+
+### judge.case.32.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that talk over a cup is not a bargain, and the cousin keeps the job. {a} is let down, but learns to ask plainly, and {b} puts in a good word elsewhere.
+
+<a id="judge-case-33"></a>
+
+### judge.case.33
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: Beside the lane {b} keeps a dung heap for the garden. {a} says the smell comes in at every window, and {b} says the beans {a} buys every summer grow on it.
+
+<a id="judge-case-33-for-a"></a>
+
+### judge.case.33.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the heap moves behind the shed, away from the lane. {b} shifts it over a week, and {a} buys beans from {b} as before.
+
+<a id="judge-case-33-for-b"></a>
+
+### judge.case.33.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a garden needs its heap, and it stays where it is. {a} grumbles, and then is seen carrying a bucket of it home for the window boxes.
+
+<a id="judge-case-34"></a>
+
+### judge.case.34
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: A plank of the footbridge between their yards gave way under {a}'s foot. {b} was meant to replace it last year, {a} says, and {b} says the bridge is as much {a}'s as {b}'s.
+
+<a id="judge-case-34-for-a"></a>
+
+### judge.case.34.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a job promised is a job owed, and {b} replaces the plank. {b} does it that week, and puts in two new ones to be safe.
+
+<a id="judge-case-34-for-b"></a>
+
+### judge.case.34.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a shared bridge is shared work, and the two mend it together. They grumble through the first hour and are laughing by the last nail.
+
+<a id="judge-case-35"></a>
+
+### judge.case.35
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: The geese {b} keeps strip every button they can reach off {a}'s washing line. {b} says washing hung at goose height is asking for trouble, and {a} says geese ought to be penned.
+
+<a id="judge-case-35-for-a"></a>
+
+### judge.case.35.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that geese are their keeper's to pen, and {b} builds a run. {b} does, and gives {a} a jar of goose fat for the buttons lost.
+
+<a id="judge-case-35-for-b"></a>
+
+### judge.case.35.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a line hung low beside free geese is {a}'s to raise. {a} raises it a hand's width, and the geese go back to pestering the cat.
+
+<a id="judge-case-36"></a>
+
+### judge.case.36
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: At the end of the lane stands the bread oven {a} and {b} share. {a} sells bread and wants the first firing every morning, and {b} says a shared oven takes turns, baker or no baker.
+
+<a id="judge-case-36-for-a"></a>
+
+### judge.case.36.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the one who bakes for the whole street gets the first firing. {b} bakes later in the morning, and {a} saves them the warmest loaf.
+
+<a id="judge-case-36-for-b"></a>
+
+### judge.case.36.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a shared oven takes turns, day by day. {a} grumbles about the early customers, and then finds the days off a blessing.
+
+<a id="judge-case-37"></a>
+
+### judge.case.37
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: For a sack of apples, {b} got a basket from {a}, and it split on the first day. {b} wants a new basket, and {a} says half the apples were wormy, so a fair basket was a fair trade.
+
+<a id="judge-case-37-for-a"></a>
+
+### judge.case.37.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that wormy apples and a weak basket cancel out, and the trade stands. {b} laughs, and both promise to look closer next time.
+
+<a id="judge-case-37-for-b"></a>
+
+### judge.case.37.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a basket should last longer than a day, and {a} weaves {b} a new one. {a} does, and it is so good that {b} brings a sack of the best apples in thanks.
+
+<a id="judge-case-38"></a>
+
+### judge.case.38
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: Up on {b}'s land a spring rises and runs down past {a}'s door. {b} wants to pipe it to a trough for the cows, and {a} says the stream has filled the street's jugs since before either of them was born.
+
+<a id="judge-case-38-for-a"></a>
+
+### judge.case.38.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the stream keeps running as it always has, and the cows drink at its bank. {b} agrees, and the street thanks {a} at every jug.
+
+<a id="judge-case-38-for-b"></a>
+
+### judge.case.38.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a spring on {b}'s land is {b}'s to use, so long as a share still runs down. {b} sets the pipe to take only half, and {a} admits the street barely notices.
+
+<a id="judge-case-39"></a>
+
+### judge.case.39
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: Where {a}'s yard meets {b}'s stands an old oak. {a} wants it felled before it drops a limb on the house, and {b} says it is the oldest thing on the street and still sound.
+
+<a id="judge-case-39-for-a"></a>
+
+### judge.case.39.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that safety comes first, and the oak comes down, with {b} given the first logs. {b} is sad to see it go, and plants an acorn from it in the same spot.
+
+<a id="judge-case-39-for-b"></a>
+
+### judge.case.39.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the oak stays, but its heaviest limb over {a}'s house is taken off. {a} is satisfied, and the two sit under what is left on summer evenings.
+
+<a id="judge-case-4"></a>
+
+### judge.case.4
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: {a} and {b} share the well between their doors. {a} wants a lid kept on it, and {b} says a lid only rots and makes the water taste of wood.
+
+<a id="judge-case-4-for-a"></a>
+
+### judge.case.4.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the well gets a lid, and that {a} makes it. {b} grumbles about the taste for a week, then forgets, and the street is glad of clean water.
+
+<a id="judge-case-4-for-b"></a>
+
+### judge.case.4.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the well stays open, as it always has been. {a} takes to covering their own bucket instead, and the neighbours say that was the sensible end of it.
+
+<a id="judge-case-5"></a>
+
+### judge.case.5
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: A saw {b} borrowed came back with a bent blade. {b} says it was bent already, and {a} says it was straight as a reed when it went.
+
+<a id="judge-case-5-for-a"></a>
+
+### judge.case.5.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that {b} pays for a new blade. {b} hands over the coin with a sigh, and {a} lends them a hammer the very next week.
+
+<a id="judge-case-5-for-b"></a>
+
+### judge.case.5.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that nobody can say when the blade was bent, so the saw is {a}'s to mend. {a} takes it badly at first, but the two are chatting at the smithy by evening.
+
+<a id="judge-case-6"></a>
+
+### judge.case.6
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: {a} set a hot pot to cool on {b}'s windowsill, and it fell and broke. {b} says nobody asked to use the sill, and {a} says it only fell because {b} slammed the shutter.
+
+<a id="judge-case-6-for-a"></a>
+
+### judge.case.6.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the shutter broke the pot, so {b} owes {a} a new one. {b} goes to the potter that afternoon, and the street teases them about shutters for a month.
+
+<a id="judge-case-6-for-b"></a>
+
+### judge.case.6.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a pot left on another's sill is left at its owner's risk. {a} agrees with a rueful laugh, and finds a sill of their own to cool things on.
+
+<a id="judge-case-7"></a>
+
+### judge.case.7
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: Every market day {a} sets up at the corner by the fountain, and has for years. This morning {b} got there first, and says the first to come is the first served.
+
+<a id="judge-case-7-for-a"></a>
+
+### judge.case.7.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that years of custom give {a} the corner. {b} moves down the row, and to everyone's surprise sells more there, away from the fountain's splash.
+
+<a id="judge-case-7-for-b"></a>
+
+### judge.case.7.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the corner belongs to whoever is there first. {a} is up before the birds the next market day, and the two race for it cheerfully ever after.
+
+<a id="judge-case-8"></a>
+
+### judge.case.8
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: Both {a} and {b} sing a song at the inn about the old mill, and each says they made it. {b} sang it first in public, but {a} says they taught it to {b} over a fire last winter.
+
+<a id="judge-case-8-for-a"></a>
+
+### judge.case.8.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that the song is {a}'s, and {b} must say so before singing it. {b} does, with good grace, and the inn cheers them both.
+
+<a id="judge-case-8-for-b"></a>
+
+### judge.case.8.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that a song belongs to whoever gives it to the town, and {b} did. {a} sulks for a night, then writes a second verse, and the inn asks for both.
+
+<a id="judge-case-9"></a>
+
+### judge.case.9
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: The honey cakes {b} sells are made from a recipe of {a}'s grandmother's, or so {a} says, copied without asking. {b} says honey, flour and eggs belong to everyone.
+
+<a id="judge-case-9-for-a"></a>
+
+### judge.case.9.for.a
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that {b} may keep baking them but must call them {a}'s grandmother's cakes. {b} agrees, and the cakes sell better for the story.
+
+<a id="judge-case-9-for-b"></a>
+
+### judge.case.9.for.b
+
+Since v51. Pack **judge2-v51** (`packs/text/judge2-v51.json`).
+
+- **options**: You rule that no one owns honey and flour. {a} is stung for a day, then bakes a better batch, and the street enjoys the contest.
 
 <a id="judge-done"></a>
 

@@ -205,7 +205,8 @@ describe('version 47: rank changes what you can do: judging a quarrel (#225)', (
       const side = /judge for ([a-z]+)/.exec(r)?.[1];
       expect(side).toBeTruthy();
       const done = play(game, ['judge for ' + side]).join('\n');
-      expect(done).toMatch(/You find for/);
+      // (from the content round's step 5 the verdict is the case's own, for either side)
+      expect(done).toMatch(/\bYou\b/);
       expect(deedsOf(c).some((d) => d.act === 'finish-need' && (d as { form?: string }).form === 'judge')).toBe(true);
       expect(play(game, ['judge']).join('\n')).toMatch(/today already/);
       return;

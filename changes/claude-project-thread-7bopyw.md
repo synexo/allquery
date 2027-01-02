@@ -184,3 +184,4 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
 - Content and travel round, step 4: ties between the cast come in twelve kinds (rival, debt, envy, feud, fondness,
   mentor, partners, lent, secret, slight, kin, wager), each with ten scenes of its own: 117 new scenes and 1,192 lines.
   Worlds begun before keep their three kinds, since their ties may have been spoken of.
+- Content and travel round, step 5: forty quarrels to judge (36 new), each with a verdict of its own for either side.
