@@ -56,7 +56,9 @@ interface Realmish { id: string; name: string; v: number }
 interface TroubleRec { end?: number; need: number; done: number; met?: boolean; told?: boolean; failed?: boolean; aided: string[]; kind: TroubleKind; realm: string; name: string }
 interface RealmState { troubles?: Record<string, TroubleRec>; weathered?: number }
 const st = (c: GameContext): RealmState => ((c.player as { realmState?: RealmState }).realmState ??= {});
-const phrase = (c: GameContext, id: string, f: Record<string, string>) => fill(c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '', f);
+// (round 41's scorer: "1 more days of help would see it through", six times a run; the system is new at 51, so no gate)
+const phrase = (c: GameContext, id: string, f: Record<string, string>) => fill(c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '', f)
+  .replace(/\b1 more days\b/g, 'one more day').replace(/\b1 days left\b/g, 'a day left');
 const today = (c: GameContext) => Math.floor(worldDay(c.clock.now()));
 const spanOf = (day: number) => Math.floor(day / TROUBLE_DAYS);
 

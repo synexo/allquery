@@ -36,7 +36,7 @@ import { draw } from '../engine/streams.js';
 import { localCurrency, money, pay, playerAccount, worthIn } from '../engine/economy.js';
 import { like, opinion } from '../engine/opinion.js';
 import { recordDeed } from '../engine/rumours.js';
-import { cap, fill } from '../engine/text.js';
+import { cap, fill, fillTold } from '../engine/text.js';
 const orList = (w: string[]) => (w.length <= 1 ? w[0] ?? '' : w.slice(0, -1).join(', ') + ', or ' + w[w.length - 1]);
 import { personNow } from '../engine/generations.js';
 import { circuitDrawn as circuitOf, type Circuit } from './circuit.js';
@@ -124,7 +124,9 @@ const hh = (c: GameContext) => (c.player as { household?: Household & { nights?:
 const options = (c: GameContext, id: string) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options;
 const has = (c: GameContext, id: string) => !!options(c, id);
 /** A phrase, the n-th of its options (a scene that comes round is told a new way each time). */
-const phrase = (c: GameContext, id: string, f: Record<string, string> = {}, n = 0) => { const o0 = options(c, id), more = n > 0 ? options(c, id + '.more') : undefined; const o = o0 && more ? [...o0, ...more] : o0; return cap(fill(o ? o[n % o.length]! : id, f)); };
+const phrase = (c: GameContext, id: string, f: Record<string, string> = {}, n = 0) => { const o0 = options(c, id), more = n > 0 ? options(c, id + '.more') : undefined; const o = o0 && more ? [...o0, ...more] : o0; return cap((c.version >= TOLD_V ? fillTold : fill)(o ? o[n % o.length]! : id, f)); };
+/** Version 51 (round 41): what is put into a scene's words agrees with it (engine/text.ts `fillTold`). */
+export const TOLD_V = 51;
 const pickOf = (c: GameContext, key: string, id: string, n: number) => Math.floor(draw(c.world.S, 'scene', c.player.id, key + ':' + id) * n);
 const firstName = (s: string) => s.split(/[ ,]/)[0]!;
 const actorAt = (c: GameContext, id: string): Actor | null => {

@@ -210,3 +210,8 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   passed by birth, so a run took three ranks there and could go no further. With both, two 5,000-turn lineage runs
   reach the power destiny and rule from turn 3133, all six destinies in each. Scorers are now also asked what the fun
   would be if they played it themselves (`PLAYED_Q` in tools/blind.ts).
+- Round 41's slips: a day at home walks to the spouse's town by name, not `travel to home` ("You are already there" away
+  from them); a plural thing in a scene's words takes a plural verb and a sentence it begins starts with a capital
+  (`fillTold` in engine/text.ts: "the bounds come on", "on your word. The feast leaps ahead"); a realm's trouble says
+  "one more day", not "1 more days"; the automatic checks count press on and a step on the diagonal as a move, so press
+  on going back and forth between two rooms is found.
